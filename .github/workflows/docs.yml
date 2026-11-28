@@ -1,0 +1,70 @@
+name: Build documentation
+
+# Regenerates the HTML pages of the site from doc/ and commits them to
+# the branch.  The pages are built with Sphinx 5.3 and the bootstrap
+# theme, i.e. Bootstrap 3 uses the jQuery shipped with Sphinx; the theme
+# jQuery 1.12.4 (end of life, with known vulnerabilities) is removed.
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'doc/**'
+      - '.github/workflows/docs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: docs
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      # Sphinx 5.3 does not run on Python >= 3.13 (no imghdr module)
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      # Sphinx >= 6 does not ship jQuery, which Bootstrap 3 requires
+      - name: Install Sphinx
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "sphinx==5.3.0" "sphinx-bootstrap-theme==0.8.1"
+
+      - name: Build HTML
+        run: |
+          sphinx-build -b html -d "$RUNNER_TEMP/doctrees" doc "$RUNNER_TEMP/html"
+
+      - name: Remove the theme jQuery
+        working-directory: ${{ runner.temp }}/html
+        run: |
+          sed -i '/_static\/js\/jquery-1\.12\.4\.min\.js/d; /_static\/js\/jquery-fix\.js/d' *.html
+          rm -rf _static/js _static/bootstrap-2.3.2 _static/bootstrap-3.3.7
+          if grep -l "jquery-1\.12\.4\|jquery-fix" *.html; then
+            echo "::error::the theme jQuery is still loaded"
+            exit 1
+          fi
+
+      - name: Copy HTML
+        run: |
+          rm -rf _static _sources _images
+          cp -a "$RUNNER_TEMP/html/." .
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- . ':!doc'
+          if git diff --cached --quiet; then
+            echo "No changes in the generated HTML"
+            exit 0
+          fi
+          git commit -m "regenerate HTML from doc"
+          git push
