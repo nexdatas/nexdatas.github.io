@@ -157,10 +157,10 @@ extended by XML tags listed below. Thus, <code class="docutils literal notransla
 <h2>The <code class="docutils literal notranslate"><span class="pre">&lt;strategy&gt;</span></code> tag<a class="headerlink" href="#the-strategy-tag" title="Permalink to this heading">¶</a></h2>
 <p>The <strong>strategy</strong> tag defines when and in which way the data is stored.
 An example of usage:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;energy&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;NX_FLOAT&quot;</span><span class="w"> </span><span class="na">units=</span><span class="s">&quot;GeV&quot;</span><span class="w"> </span><span class="nt">&gt;</span>
-<span class="w">  </span><span class="nt">&lt;strategy</span><span class="w"> </span><span class="na">mode=</span><span class="s">&quot;STEP&quot;</span><span class="w"> </span><span class="na">trigger=</span><span class="s">&quot;trigger1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">  </span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;CLIENT&quot;</span><span class="nt">&gt;</span>
-<span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;counter_1&quot;</span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"energy"</span><span class="w"> </span><span class="na">type=</span><span class="s">"NX_FLOAT"</span><span class="w"> </span><span class="na">units=</span><span class="s">"GeV"</span><span class="w"> </span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;strategy</span><span class="w"> </span><span class="na">mode=</span><span class="s">"STEP"</span><span class="w"> </span><span class="na">trigger=</span><span class="s">"trigger1"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"CLIENT"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">"counter_1"</span><span class="nt">/&gt;</span>
 <span class="w">  </span><span class="nt">&lt;/datasource&gt;</span>
 <span class="nt">&lt;/field&gt;</span>
 </pre></div>
@@ -213,8 +213,8 @@ the record type</p>
 <p>The <strong>content</strong> of the strategy tags is an label describing data merged
 into the H5 file by a post-processing program.</p>
 <p>An example of usage:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;energy&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;NX_FLOAT&quot;</span><span class="w"> </span><span class="na">units=</span><span class="s">&quot;GeV&quot;</span><span class="w"> </span><span class="nt">&gt;</span>
-<span class="w">  </span><span class="nt">&lt;strategy</span><span class="w"> </span><span class="na">mode=</span><span class="s">&quot;POSTRUN&quot;</span><span class="w"> </span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"energy"</span><span class="w"> </span><span class="na">type=</span><span class="s">"NX_FLOAT"</span><span class="w"> </span><span class="na">units=</span><span class="s">"GeV"</span><span class="w"> </span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;strategy</span><span class="w"> </span><span class="na">mode=</span><span class="s">"POSTRUN"</span><span class="w"> </span><span class="nt">&gt;</span>
 <span class="w">    </span>http://haso.desy.de:/data/energy.dat
 <span class="w">  </span><span class="nt">&lt;/strategy&gt;</span>
 <span class="nt">&lt;/field&gt;</span>
@@ -245,8 +245,8 @@ JSON data.</p>
 <h2><em>CLIENT</em> datasource<a class="headerlink" href="#client-datasource" title="Permalink to this heading">¶</a></h2>
 <p>The CLIENT datasource allows to read data from client JSON strings. It
 should contain a <code class="docutils literal notranslate"><span class="pre">&lt;record</span> <span class="pre">/&gt;</span></code> tag. An example of usage:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;CLIENT&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;exp_c01&quot;</span><span class="nt">&gt;</span>
-<span class="w">  </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;counter_1&quot;</span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"CLIENT"</span><span class="w"> </span><span class="na">name=</span><span class="s">"exp_c01"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">"counter_1"</span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/datasource&gt;</span>
 </pre></div>
 </div>
@@ -258,7 +258,7 @@ attrbute</p>
 <li><p><strong>name</strong> which for the <em>CLIENT</em> data source type denotes a name of the data in the JSON string.</p></li>
 </ul>
 <p>An example of usage:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;Position&quot;</span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">"Position"</span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
 </section>
@@ -268,9 +268,9 @@ attrbute</p>
 <p>The TANGO datasource allows to read data from other TANGO devices. It
 should contain <code class="docutils literal notranslate"><span class="pre">&lt;device/&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;record/&gt;</span></code> tags. An example of
 usage:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;TANGO&quot;</span><span class="nt">&gt;</span>
-<span class="w">  </span><span class="nt">&lt;device</span><span class="w"> </span><span class="na">hostname=</span><span class="s">&quot;haso.desy.de&quot;</span><span class="w"> </span><span class="na">member=</span><span class="s">&quot;attribute&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;p09/motor/exp.01&quot;</span><span class="w"> </span><span class="na">port=</span><span class="s">&quot;10000&quot;</span><span class="w"> </span><span class="na">encoding=</span><span class="s">&quot;LIMA_VIDEO_IMAGE&quot;</span><span class="nt">/&gt;</span>
-<span class="w">  </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;Position&quot;</span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"TANGO"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;device</span><span class="w"> </span><span class="na">hostname=</span><span class="s">"haso.desy.de"</span><span class="w"> </span><span class="na">member=</span><span class="s">"attribute"</span><span class="w"> </span><span class="na">name=</span><span class="s">"p09/motor/exp.01"</span><span class="w"> </span><span class="na">port=</span><span class="s">"10000"</span><span class="w"> </span><span class="na">encoding=</span><span class="s">"LIMA_VIDEO_IMAGE"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">"Position"</span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/datasource&gt;</span>
 </pre></div>
 </div>
@@ -309,9 +309,9 @@ attrbute</p>
 <p>The DB datasource allows to read data from accessible databases. It
 should contain <code class="docutils literal notranslate"><span class="pre">&lt;database</span> <span class="pre">/&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;query&gt;</span></code> tags. An example of
 usage:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;DB&quot;</span><span class="nt">&gt;</span>
-<span class="w">  </span><span class="nt">&lt;database</span><span class="w"> </span><span class="na">dbname=</span><span class="s">&quot;tango&quot;</span><span class="w"> </span><span class="na">dbtype=</span><span class="s">&quot;MYSQL&quot;</span><span class="w"> </span><span class="na">hostname=</span><span class="s">&quot;haso.desy.de&quot;</span><span class="nt">/&gt;</span>
-<span class="w">  </span><span class="nt">&lt;query</span><span class="w"> </span><span class="na">format=</span><span class="s">&quot;SPECTRUM&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"DB"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;database</span><span class="w"> </span><span class="na">dbname=</span><span class="s">"tango"</span><span class="w"> </span><span class="na">dbtype=</span><span class="s">"MYSQL"</span><span class="w"> </span><span class="na">hostname=</span><span class="s">"haso.desy.de"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;query</span><span class="w"> </span><span class="na">format=</span><span class="s">"SPECTRUM"</span><span class="nt">&gt;</span>
 <span class="w">    </span>SELECT<span class="w"> </span>pid<span class="w"> </span>FROM<span class="w"> </span>device<span class="w"> </span>limit<span class="w"> </span>10
 <span class="w">  </span><span class="nt">&lt;/query&gt;</span>
 <span class="nt">&lt;/datasource&gt;</span>
@@ -354,9 +354,9 @@ has one attribute</p>
 </ul>
 <p>The <strong>content</strong> of the query tags is the SQL query</p>
 <p>Another example of usage:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;DB&quot;</span><span class="nt">&gt;</span>
-<span class="w">  </span><span class="nt">&lt;database</span><span class="w"> </span><span class="na">dbname=</span><span class="s">&quot;mydb&quot;</span><span class="w"> </span><span class="na">dbtype=</span><span class="s">&quot;PGSQL&quot;</span><span class="nt">/&gt;</span>
-<span class="w">  </span><span class="nt">&lt;query</span><span class="w"> </span><span class="na">format=</span><span class="s">&quot;IMAGE&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"DB"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;database</span><span class="w"> </span><span class="na">dbname=</span><span class="s">"mydb"</span><span class="w"> </span><span class="na">dbtype=</span><span class="s">"PGSQL"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;query</span><span class="w"> </span><span class="na">format=</span><span class="s">"IMAGE"</span><span class="nt">&gt;</span>
 <span class="w">    </span>SELECT<span class="w"> </span>*<span class="w"> </span>FROM<span class="w"> </span>weather<span class="w"> </span>limit<span class="w"> </span>3
 <span class="w">  </span><span class="nt">&lt;/query&gt;</span>
 <span class="nt">&lt;/datasource&gt;</span>
@@ -368,18 +368,18 @@ has one attribute</p>
 <h2><em>PYEVAL</em> datasource<a class="headerlink" href="#pyeval-datasource" title="Permalink to this heading">¶</a></h2>
 <p>The PYEVAL datasource allows to read data from other datasources and
 evaluate it by a user python script. An example of usage:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;PYEVAL&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"PYEVAL"</span><span class="nt">&gt;</span>
 
-<span class="w">  </span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;TANGO&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;position&quot;</span><span class="nt">&gt;</span>
-<span class="w">    </span><span class="nt">&lt;device</span><span class="w"> </span><span class="na">hostname=</span><span class="s">&quot;haso.desy.de&quot;</span><span class="w"> </span><span class="na">member=</span><span class="s">&quot;attribute&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;p09/motor/exp.01&quot;</span><span class="w"> </span><span class="na">port=</span><span class="s">&quot;10000&quot;</span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;Position&quot;</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"TANGO"</span><span class="w"> </span><span class="na">name=</span><span class="s">"position"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;device</span><span class="w"> </span><span class="na">hostname=</span><span class="s">"haso.desy.de"</span><span class="w"> </span><span class="na">member=</span><span class="s">"attribute"</span><span class="w"> </span><span class="na">name=</span><span class="s">"p09/motor/exp.01"</span><span class="w"> </span><span class="na">port=</span><span class="s">"10000"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">"Position"</span><span class="nt">/&gt;</span>
 <span class="w">  </span><span class="nt">&lt;/datasource&gt;</span>
 
-<span class="w">  </span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;CLIENT&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;shift&quot;</span><span class="nt">&gt;</span>
-<span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;exp_c01&quot;</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"CLIENT"</span><span class="w"> </span><span class="na">name=</span><span class="s">"shift"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">"exp_c01"</span><span class="nt">/&gt;</span>
 <span class="w">  </span><span class="nt">&lt;/datasource&gt;</span>
 
-<span class="w">  </span><span class="nt">&lt;result</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;finalposition&quot;</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;result</span><span class="w"> </span><span class="na">name=</span><span class="s">"finalposition"</span><span class="nt">&gt;</span>
 <span class="w">    </span>ds.finalposition<span class="w"> </span>=<span class="w"> </span>ds.position<span class="w"> </span>+<span class="w"> </span>ds.shift
 <span class="w">  </span><span class="nt">&lt;/result&gt;</span>
 
