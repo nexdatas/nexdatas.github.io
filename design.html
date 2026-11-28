@@ -1,147 +1,354 @@
 <!DOCTYPE html>
 
-<html lang="en">
+
+<html lang="en" data-content_root="./" >
+
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>NXDL extensions for data sources &#8212; NeXDaTaS 1.0.0 documentation</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="_static/bootstrap-sphinx.css" />
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-    <script src="_static/jquery.js"></script>
-    <script src="_static/underscore.js"></script>
-    <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
-    <script src="_static/doctools.js"></script>
-    <script src="_static/sphinx_highlight.js"></script>
+    <title>NXDL extensions for data sources &#8212; NeXDaTaS</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="_static/documentation_options.js?v=8d563738"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="prev" title="Project goals" href="project_goals.html" />
-<meta charset='utf-8'>
-<meta http-equiv='X-UA-Compatible' content='IE=edge,chrome=1'>
-<meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1'>
-<meta name="apple-mobile-web-app-capable" content="yes">
-<script type="text/javascript" src="_static/bootstrap-3.4.1/js/bootstrap.min.js"></script>
-<script type="text/javascript" src="_static/bootstrap-sphinx.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
-  </head><body>
-
-  <div id="navbar" class="navbar navbar-default navbar-fixed-top">
-    <div class="container">
-      <div class="navbar-header">
-        <!-- .btn-navbar is used as the toggle for collapsed navbar content -->
-        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".nav-collapse">
-          <span class="icon-bar"></span>
-          <span class="icon-bar"></span>
-          <span class="icon-bar"></span>
-        </button>
-        <a class="navbar-brand" href="index.html">
-          NeXDaTaS</a>
-        <span class="navbar-text navbar-version pull-left"><b>1.0</b></span>
-      </div>
-
-        <div class="collapse navbar-collapse nav-collapse">
-          <ul class="nav navbar-nav">
-            
-            
-              <li class="dropdown globaltoc-container">
-  <a role="button"
-     id="dLabelGlobalToc"
-     data-toggle="dropdown"
-     data-target="#"
-     href="index.html">Site <b class="caret"></b></a>
-  <ul class="dropdown-menu globaltoc"
-      role="menu"
-      aria-labelledby="dLabelGlobalToc"><ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="project_goals.html">Project goals</a></li>
-<li class="toctree-l1"><a class="reference internal" href="project_goals.html#the-importance-of-the-client">The importance of the client</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">NXDL extensions for data sources</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#the-strategy-tag">The <code class="docutils literal notranslate"><span class="pre">&lt;strategy&gt;</span></code> tag</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#the-datasource-tag">The <code class="docutils literal notranslate"><span class="pre">&lt;datasource&gt;</span></code> tag</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#client-datasource"><em>CLIENT</em> datasource</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#tango-datasource"><em>TANGO</em> datasource</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#db-datasource"><em>DB</em> datasource</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#pyeval-datasource"><em>PYEVAL</em> datasource</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="#sequence-diagrams">Sequence diagrams</a></li>
-</ul>
-</ul>
-</li>
-              
-                <li class="dropdown">
-  <a role="button"
-     id="dLabelLocalToc"
-     data-toggle="dropdown"
-     data-target="#"
-     href="#">Page <b class="caret"></b></a>
-  <ul class="dropdown-menu localtoc"
-      role="menu"
-      aria-labelledby="dLabelLocalToc"><ul>
-<li><a class="reference internal" href="#">NXDL extensions for data sources</a><ul>
-<li><a class="reference internal" href="#the-strategy-tag">The <code class="docutils literal notranslate"><span class="pre">&lt;strategy&gt;</span></code> tag</a></li>
-<li><a class="reference internal" href="#the-datasource-tag">The <code class="docutils literal notranslate"><span class="pre">&lt;datasource&gt;</span></code> tag</a></li>
-<li><a class="reference internal" href="#client-datasource"><em>CLIENT</em> datasource</a><ul>
-<li><a class="reference internal" href="#record"><code class="docutils literal notranslate"><span class="pre">&lt;record&gt;</span></code></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#tango-datasource"><em>TANGO</em> datasource</a><ul>
-<li><a class="reference internal" href="#device"><code class="docutils literal notranslate"><span class="pre">&lt;device&gt;</span></code></a></li>
-<li><a class="reference internal" href="#id1"><code class="docutils literal notranslate"><span class="pre">&lt;record&gt;</span></code></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#db-datasource"><em>DB</em> datasource</a><ul>
-<li><a class="reference internal" href="#database"><code class="docutils literal notranslate"><span class="pre">&lt;database&gt;</span></code></a></li>
-<li><a class="reference internal" href="#query"><code class="docutils literal notranslate"><span class="pre">&lt;query&gt;</span></code></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#pyeval-datasource"><em>PYEVAL</em> datasource</a><ul>
-<li><a class="reference internal" href="#datasource"><code class="docutils literal notranslate"><span class="pre">&lt;datasource&gt;</span></code></a></li>
-<li><a class="reference internal" href="#result"><code class="docutils literal notranslate"><span class="pre">&lt;result&gt;</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li><a class="reference internal" href="#sequence-diagrams">Sequence diagrams</a></li>
-</ul>
-</ul>
-</li>
-              
-            
-            
-              
-                
-  <li>
-    <a href="project_goals.html" title="Previous Chapter: Project goals"><span class="glyphicon glyphicon-chevron-left visible-sm"></span><span class="hidden-sm hidden-tablet">&laquo; Project goals</span>
-    </a>
-  </li>
-              
-            
-            
-            
-            
-          </ul>
-
-          
-            
-<form class="navbar-form navbar-right" action="search.html" method="get">
- <div class="form-group">
-  <input type="text" name="q" class="form-control" placeholder="Search" />
- </div>
-  <input type="hidden" name="check_keywords" value="yes" />
-  <input type="hidden" name="area" value="default" />
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
-          
-        </div>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">NeXDaTaS</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="project_goals.html">
+    Project goals
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    NXDL extensions for data sources
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
     </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nexdatas" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="project_goals.html">
+    Project goals
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    NXDL extensions for data sources
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nexdatas" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
 
-<div class="container">
-  <div class="row">
-    <div class="body col-md-12 content" role="main">
+
+      </div>
       
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">NXDL extensions for data sources</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
   <section id="nxdl-extensions-for-data-sources">
-<h1>NXDL extensions for data sources<a class="headerlink" href="#nxdl-extensions-for-data-sources" title="Permalink to this heading">¶</a></h1>
+<h1>NXDL extensions for data sources<a class="headerlink" href="#nxdl-extensions-for-data-sources" title="Link to this heading">#</a></h1>
 <p>In order to describe various data sources <a class="reference external" href="http://download.nexusformat.org/sphinx/nxdl.html">the NXDL
 standard</a> has been
 extended by XML tags listed below. Thus, <code class="docutils literal notranslate"><span class="pre">&lt;strategy</span> <span class="pre">/&gt;</span></code> and
@@ -154,13 +361,13 @@ extended by XML tags listed below. Thus, <code class="docutils literal notransla
 </ul>
 <p>The other ones are nested inside <code class="docutils literal notranslate"><span class="pre">&lt;datasource/&gt;</span></code> tag.</p>
 <section id="the-strategy-tag">
-<h2>The <code class="docutils literal notranslate"><span class="pre">&lt;strategy&gt;</span></code> tag<a class="headerlink" href="#the-strategy-tag" title="Permalink to this heading">¶</a></h2>
+<h2>The <code class="docutils literal notranslate"><span class="pre">&lt;strategy&gt;</span></code> tag<a class="headerlink" href="#the-strategy-tag" title="Link to this heading">#</a></h2>
 <p>The <strong>strategy</strong> tag defines when and in which way the data is stored.
 An example of usage:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"energy"</span><span class="w"> </span><span class="na">type=</span><span class="s">"NX_FLOAT"</span><span class="w"> </span><span class="na">units=</span><span class="s">"GeV"</span><span class="w"> </span><span class="nt">&gt;</span>
-<span class="w">  </span><span class="nt">&lt;strategy</span><span class="w"> </span><span class="na">mode=</span><span class="s">"STEP"</span><span class="w"> </span><span class="na">trigger=</span><span class="s">"trigger1"</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">  </span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"CLIENT"</span><span class="nt">&gt;</span>
-<span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">"counter_1"</span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;energy&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;NX_FLOAT&quot;</span><span class="w"> </span><span class="na">units=</span><span class="s">&quot;GeV&quot;</span><span class="w"> </span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;strategy</span><span class="w"> </span><span class="na">mode=</span><span class="s">&quot;STEP&quot;</span><span class="w"> </span><span class="na">trigger=</span><span class="s">&quot;trigger1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;CLIENT&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;counter_1&quot;</span><span class="nt">/&gt;</span>
 <span class="w">  </span><span class="nt">&lt;/datasource&gt;</span>
 <span class="nt">&lt;/field&gt;</span>
 </pre></div>
@@ -213,8 +420,8 @@ the record type</p>
 <p>The <strong>content</strong> of the strategy tags is an label describing data merged
 into the H5 file by a post-processing program.</p>
 <p>An example of usage:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"energy"</span><span class="w"> </span><span class="na">type=</span><span class="s">"NX_FLOAT"</span><span class="w"> </span><span class="na">units=</span><span class="s">"GeV"</span><span class="w"> </span><span class="nt">&gt;</span>
-<span class="w">  </span><span class="nt">&lt;strategy</span><span class="w"> </span><span class="na">mode=</span><span class="s">"POSTRUN"</span><span class="w"> </span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;energy&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;NX_FLOAT&quot;</span><span class="w"> </span><span class="na">units=</span><span class="s">&quot;GeV&quot;</span><span class="w"> </span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;strategy</span><span class="w"> </span><span class="na">mode=</span><span class="s">&quot;POSTRUN&quot;</span><span class="w"> </span><span class="nt">&gt;</span>
 <span class="w">    </span>http://haso.desy.de:/data/energy.dat
 <span class="w">  </span><span class="nt">&lt;/strategy&gt;</span>
 <span class="nt">&lt;/field&gt;</span>
@@ -222,7 +429,7 @@ into the H5 file by a post-processing program.</p>
 </div>
 </section>
 <section id="the-datasource-tag">
-<h2>The <code class="docutils literal notranslate"><span class="pre">&lt;datasource&gt;</span></code> tag<a class="headerlink" href="#the-datasource-tag" title="Permalink to this heading">¶</a></h2>
+<h2>The <code class="docutils literal notranslate"><span class="pre">&lt;datasource&gt;</span></code> tag<a class="headerlink" href="#the-datasource-tag" title="Link to this heading">#</a></h2>
 <p>The <strong>datasource</strong> tag specifies a type of the used data sources. They
 can be one of built types, i.e. <em>CLIENT</em>, <em>TANGO</em>, <em>DB</em>, <em>PYEVAL</em> or
 external ones – defined in external python package and registered via
@@ -242,40 +449,40 @@ JSON data.</p>
 </ul>
 </section>
 <section id="client-datasource">
-<h2><em>CLIENT</em> datasource<a class="headerlink" href="#client-datasource" title="Permalink to this heading">¶</a></h2>
+<h2><em>CLIENT</em> datasource<a class="headerlink" href="#client-datasource" title="Link to this heading">#</a></h2>
 <p>The CLIENT datasource allows to read data from client JSON strings. It
 should contain a <code class="docutils literal notranslate"><span class="pre">&lt;record</span> <span class="pre">/&gt;</span></code> tag. An example of usage:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"CLIENT"</span><span class="w"> </span><span class="na">name=</span><span class="s">"exp_c01"</span><span class="nt">&gt;</span>
-<span class="w">  </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">"counter_1"</span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;CLIENT&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;exp_c01&quot;</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;counter_1&quot;</span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/datasource&gt;</span>
 </pre></div>
 </div>
 <section id="record">
-<h3><code class="docutils literal notranslate"><span class="pre">&lt;record&gt;</span></code><a class="headerlink" href="#record" title="Permalink to this heading">¶</a></h3>
+<h3><code class="docutils literal notranslate"><span class="pre">&lt;record&gt;</span></code><a class="headerlink" href="#record" title="Link to this heading">#</a></h3>
 <p>The <strong>record</strong> tag defines the fetched data by its name. It has an
 attrbute</p>
 <ul class="simple">
 <li><p><strong>name</strong> which for the <em>CLIENT</em> data source type denotes a name of the data in the JSON string.</p></li>
 </ul>
 <p>An example of usage:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">"Position"</span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;Position&quot;</span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
 </section>
 </section>
 <section id="tango-datasource">
-<h2><em>TANGO</em> datasource<a class="headerlink" href="#tango-datasource" title="Permalink to this heading">¶</a></h2>
+<h2><em>TANGO</em> datasource<a class="headerlink" href="#tango-datasource" title="Link to this heading">#</a></h2>
 <p>The TANGO datasource allows to read data from other TANGO devices. It
 should contain <code class="docutils literal notranslate"><span class="pre">&lt;device/&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;record/&gt;</span></code> tags. An example of
 usage:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"TANGO"</span><span class="nt">&gt;</span>
-<span class="w">  </span><span class="nt">&lt;device</span><span class="w"> </span><span class="na">hostname=</span><span class="s">"haso.desy.de"</span><span class="w"> </span><span class="na">member=</span><span class="s">"attribute"</span><span class="w"> </span><span class="na">name=</span><span class="s">"p09/motor/exp.01"</span><span class="w"> </span><span class="na">port=</span><span class="s">"10000"</span><span class="w"> </span><span class="na">encoding=</span><span class="s">"LIMA_VIDEO_IMAGE"</span><span class="nt">/&gt;</span>
-<span class="w">  </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">"Position"</span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;TANGO&quot;</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;device</span><span class="w"> </span><span class="na">hostname=</span><span class="s">&quot;haso.desy.de&quot;</span><span class="w"> </span><span class="na">member=</span><span class="s">&quot;attribute&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;p09/motor/exp.01&quot;</span><span class="w"> </span><span class="na">port=</span><span class="s">&quot;10000&quot;</span><span class="w"> </span><span class="na">encoding=</span><span class="s">&quot;LIMA_VIDEO_IMAGE&quot;</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;Position&quot;</span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/datasource&gt;</span>
 </pre></div>
 </div>
 <section id="device">
-<h3><code class="docutils literal notranslate"><span class="pre">&lt;device&gt;</span></code><a class="headerlink" href="#device" title="Permalink to this heading">¶</a></h3>
+<h3><code class="docutils literal notranslate"><span class="pre">&lt;device&gt;</span></code><a class="headerlink" href="#device" title="Link to this heading">#</a></h3>
 <p>The <strong>device</strong> tag describes the Tango device which is used to get the
 data. It has the following attributes:</p>
 <ul class="simple">
@@ -296,7 +503,7 @@ data. It has the following attributes:</p>
 simultaneously and only ones during one experimental step.</p>
 </section>
 <section id="id1">
-<h3><code class="docutils literal notranslate"><span class="pre">&lt;record&gt;</span></code><a class="headerlink" href="#id1" title="Permalink to this heading">¶</a></h3>
+<h3><code class="docutils literal notranslate"><span class="pre">&lt;record&gt;</span></code><a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
 <p>The <strong>record</strong> tag defines the fetched data by its name. It has an
 attrbute</p>
 <ul class="simple">
@@ -305,20 +512,20 @@ attrbute</p>
 </section>
 </section>
 <section id="db-datasource">
-<h2><em>DB</em> datasource<a class="headerlink" href="#db-datasource" title="Permalink to this heading">¶</a></h2>
+<h2><em>DB</em> datasource<a class="headerlink" href="#db-datasource" title="Link to this heading">#</a></h2>
 <p>The DB datasource allows to read data from accessible databases. It
 should contain <code class="docutils literal notranslate"><span class="pre">&lt;database</span> <span class="pre">/&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;query&gt;</span></code> tags. An example of
 usage:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"DB"</span><span class="nt">&gt;</span>
-<span class="w">  </span><span class="nt">&lt;database</span><span class="w"> </span><span class="na">dbname=</span><span class="s">"tango"</span><span class="w"> </span><span class="na">dbtype=</span><span class="s">"MYSQL"</span><span class="w"> </span><span class="na">hostname=</span><span class="s">"haso.desy.de"</span><span class="nt">/&gt;</span>
-<span class="w">  </span><span class="nt">&lt;query</span><span class="w"> </span><span class="na">format=</span><span class="s">"SPECTRUM"</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;DB&quot;</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;database</span><span class="w"> </span><span class="na">dbname=</span><span class="s">&quot;tango&quot;</span><span class="w"> </span><span class="na">dbtype=</span><span class="s">&quot;MYSQL&quot;</span><span class="w"> </span><span class="na">hostname=</span><span class="s">&quot;haso.desy.de&quot;</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;query</span><span class="w"> </span><span class="na">format=</span><span class="s">&quot;SPECTRUM&quot;</span><span class="nt">&gt;</span>
 <span class="w">    </span>SELECT<span class="w"> </span>pid<span class="w"> </span>FROM<span class="w"> </span>device<span class="w"> </span>limit<span class="w"> </span>10
 <span class="w">  </span><span class="nt">&lt;/query&gt;</span>
 <span class="nt">&lt;/datasource&gt;</span>
 </pre></div>
 </div>
 <section id="database">
-<h3><code class="docutils literal notranslate"><span class="pre">&lt;database&gt;</span></code><a class="headerlink" href="#database" title="Permalink to this heading">¶</a></h3>
+<h3><code class="docutils literal notranslate"><span class="pre">&lt;database&gt;</span></code><a class="headerlink" href="#database" title="Link to this heading">#</a></h3>
 <p>The <strong>database</strong> tag specifies parameters to connect to the required
 database. It acquires the attirbutes</p>
 <ul class="simple">
@@ -340,7 +547,7 @@ database. It acquires the attirbutes</p>
 <p>The <strong>content</strong> of the database tag defines Oracle DSN string (optional)</p>
 </section>
 <section id="query">
-<h3><code class="docutils literal notranslate"><span class="pre">&lt;query&gt;</span></code><a class="headerlink" href="#query" title="Permalink to this heading">¶</a></h3>
+<h3><code class="docutils literal notranslate"><span class="pre">&lt;query&gt;</span></code><a class="headerlink" href="#query" title="Link to this heading">#</a></h3>
 <p>The <strong>query</strong> tag defines the database query which fetches the data. It
 has one attribute</p>
 <ul class="simple">
@@ -354,9 +561,9 @@ has one attribute</p>
 </ul>
 <p>The <strong>content</strong> of the query tags is the SQL query</p>
 <p>Another example of usage:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"DB"</span><span class="nt">&gt;</span>
-<span class="w">  </span><span class="nt">&lt;database</span><span class="w"> </span><span class="na">dbname=</span><span class="s">"mydb"</span><span class="w"> </span><span class="na">dbtype=</span><span class="s">"PGSQL"</span><span class="nt">/&gt;</span>
-<span class="w">  </span><span class="nt">&lt;query</span><span class="w"> </span><span class="na">format=</span><span class="s">"IMAGE"</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;DB&quot;</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;database</span><span class="w"> </span><span class="na">dbname=</span><span class="s">&quot;mydb&quot;</span><span class="w"> </span><span class="na">dbtype=</span><span class="s">&quot;PGSQL&quot;</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;query</span><span class="w"> </span><span class="na">format=</span><span class="s">&quot;IMAGE&quot;</span><span class="nt">&gt;</span>
 <span class="w">    </span>SELECT<span class="w"> </span>*<span class="w"> </span>FROM<span class="w"> </span>weather<span class="w"> </span>limit<span class="w"> </span>3
 <span class="w">  </span><span class="nt">&lt;/query&gt;</span>
 <span class="nt">&lt;/datasource&gt;</span>
@@ -365,21 +572,21 @@ has one attribute</p>
 </section>
 </section>
 <section id="pyeval-datasource">
-<h2><em>PYEVAL</em> datasource<a class="headerlink" href="#pyeval-datasource" title="Permalink to this heading">¶</a></h2>
+<h2><em>PYEVAL</em> datasource<a class="headerlink" href="#pyeval-datasource" title="Link to this heading">#</a></h2>
 <p>The PYEVAL datasource allows to read data from other datasources and
 evaluate it by a user python script. An example of usage:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"PYEVAL"</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;PYEVAL&quot;</span><span class="nt">&gt;</span>
 
-<span class="w">  </span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"TANGO"</span><span class="w"> </span><span class="na">name=</span><span class="s">"position"</span><span class="nt">&gt;</span>
-<span class="w">    </span><span class="nt">&lt;device</span><span class="w"> </span><span class="na">hostname=</span><span class="s">"haso.desy.de"</span><span class="w"> </span><span class="na">member=</span><span class="s">"attribute"</span><span class="w"> </span><span class="na">name=</span><span class="s">"p09/motor/exp.01"</span><span class="w"> </span><span class="na">port=</span><span class="s">"10000"</span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">"Position"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;TANGO&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;position&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;device</span><span class="w"> </span><span class="na">hostname=</span><span class="s">&quot;haso.desy.de&quot;</span><span class="w"> </span><span class="na">member=</span><span class="s">&quot;attribute&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;p09/motor/exp.01&quot;</span><span class="w"> </span><span class="na">port=</span><span class="s">&quot;10000&quot;</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;Position&quot;</span><span class="nt">/&gt;</span>
 <span class="w">  </span><span class="nt">&lt;/datasource&gt;</span>
 
-<span class="w">  </span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"CLIENT"</span><span class="w"> </span><span class="na">name=</span><span class="s">"shift"</span><span class="nt">&gt;</span>
-<span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">"exp_c01"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;CLIENT&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;shift&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;exp_c01&quot;</span><span class="nt">/&gt;</span>
 <span class="w">  </span><span class="nt">&lt;/datasource&gt;</span>
 
-<span class="w">  </span><span class="nt">&lt;result</span><span class="w"> </span><span class="na">name=</span><span class="s">"finalposition"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;result</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;finalposition&quot;</span><span class="nt">&gt;</span>
 <span class="w">    </span>ds.finalposition<span class="w"> </span>=<span class="w"> </span>ds.position<span class="w"> </span>+<span class="w"> </span>ds.shift
 <span class="w">  </span><span class="nt">&lt;/result&gt;</span>
 
@@ -387,14 +594,14 @@ evaluate it by a user python script. An example of usage:</p>
 </pre></div>
 </div>
 <section id="datasource">
-<h3><code class="docutils literal notranslate"><span class="pre">&lt;datasource&gt;</span></code><a class="headerlink" href="#datasource" title="Permalink to this heading">¶</a></h3>
+<h3><code class="docutils literal notranslate"><span class="pre">&lt;datasource&gt;</span></code><a class="headerlink" href="#datasource" title="Link to this heading">#</a></h3>
 <p>The PYEVAL datasource can contain other datasources. They have to have
 defined name attributes. Those names with additional prefix ‘ds.’
 correspond to input variable names from the python script, i.e.
 ds.<strong>name</strong>.</p>
 </section>
 <section id="result">
-<h3><code class="docutils literal notranslate"><span class="pre">&lt;result&gt;</span></code><a class="headerlink" href="#result" title="Permalink to this heading">¶</a></h3>
+<h3><code class="docutils literal notranslate"><span class="pre">&lt;result&gt;</span></code><a class="headerlink" href="#result" title="Link to this heading">#</a></h3>
 <p>The <strong>result</strong> contains python script which evaluates input data. It has
 the following attribute:
 * <strong>name</strong> corresponding to a result name. It
@@ -404,28 +611,142 @@ value <strong>name</strong>=”result”. (optional)</p>
 </section>
 </section>
 <section id="sequence-diagrams">
-<h1>Sequence diagrams<a class="headerlink" href="#sequence-diagrams" title="Permalink to this heading">¶</a></h1>
+<h1>Sequence diagrams<a class="headerlink" href="#sequence-diagrams" title="Link to this heading">#</a></h1>
 <img alt="_images/basic_server_client_communication.png" src="_images/basic_server_client_communication.png" />
 <img alt="_images/configuration.png" src="_images/configuration.png" />
 <img alt="_images/recording_data.png" src="_images/recording_data.png" />
 </section>
 
 
-    </div>
-      
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="project_goals.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Project goals</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">NXDL extensions for data sources</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-strategy-tag">The <code class="docutils literal notranslate"><span class="pre">&lt;strategy&gt;</span></code> tag</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-datasource-tag">The <code class="docutils literal notranslate"><span class="pre">&lt;datasource&gt;</span></code> tag</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#client-datasource"><em>CLIENT</em> datasource</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#record"><code class="docutils literal notranslate"><span class="pre">&lt;record&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tango-datasource"><em>TANGO</em> datasource</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#device"><code class="docutils literal notranslate"><span class="pre">&lt;device&gt;</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1"><code class="docutils literal notranslate"><span class="pre">&lt;record&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#db-datasource"><em>DB</em> datasource</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#database"><code class="docutils literal notranslate"><span class="pre">&lt;database&gt;</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#query"><code class="docutils literal notranslate"><span class="pre">&lt;query&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pyeval-datasource"><em>PYEVAL</em> datasource</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#datasource"><code class="docutils literal notranslate"><span class="pre">&lt;datasource&gt;</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#result"><code class="docutils literal notranslate"><span class="pre">&lt;result&gt;</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#sequence-diagrams">Sequence diagrams</a></li>
+</ul>
+
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/design.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
   </div>
 </div>
-<footer class="footer">
-  <div class="container">
-    <p class="pull-right">
-      <a href="#">Back to top</a>
-      
-    </p>
-    <p>
-        &copy; Copyright 2016, DESY, Jan Kotanski, Eugen Wintersberger, Halil Pasic, Maria-Teresa Núñez-Pardo-de-Vera.<br/>
-      Created using <a href="http://sphinx-doc.org/">Sphinx</a> 5.3.0.<br/>
-    </p>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
   </div>
-</footer>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2016, DESY, Jan Kotanski, Eugen Wintersberger, Halil Pasic, Maria-Teresa Núñez-Pardo-de-Vera.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+  </p>
+</div>
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
   </body>
 </html>
