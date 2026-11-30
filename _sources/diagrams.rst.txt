@@ -5,6 +5,47 @@ The sequence diagrams show how the NeXus Data Writer, the Configuration
 Server and the Selector Server work together, and how the data of
 the datasources described in :doc:`design` are recorded.
 
+System overview
+---------------
+
+The servers and programs of NeXDaTaS and their connections.
+
+.. mermaid::
+
+   flowchart TB
+       User(["User / beamline staff"])
+       GUI["nxselector<br/>Component Selector"]
+       Sel["NXSRecSelector<br/>Selector Server"]
+       CS["NXSConfigServer<br/>Configuration Server"]
+       CDB[("MySQL: components<br/>and datasources")]
+       Sardana["Sardana<br/>with NeXus recorder"]
+       BLISS["BLISS session"]
+       W["NXSDataWriter<br/>Data Writer"]
+       BW["nxsblisswriter"]
+       HW["Hardware servers<br/>Tango / Sardana / EPICS"]
+       DB[("Databases")]
+       Exp["Experiment hardware<br/>and detectors"]
+       Storage[("NeXus files")]
+
+       User --> GUI
+       User --> Sardana
+       User --> BLISS
+       GUI --> Sel
+       Sel <--> CS
+       CS <--> CDB
+       Sel -- "XML configuration" --> Sardana
+       Sel -- "XML configuration" --> BLISS
+       Sardana -- "commands,<br/>client data" --> W
+       BLISS -- "scan data via<br/>blissdata" --> BW
+       Sardana -- "control" --> HW
+       BLISS -- "control" --> HW
+       HW --> Exp
+       W -- "reads" --> HW
+       W --> DB
+       W --> Storage
+       BW --> Storage
+       Exp -- "detector files,<br/>linked" --> Storage
+
 Recording a scan
 ----------------
 

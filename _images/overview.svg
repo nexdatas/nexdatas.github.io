@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" role="img">
+<title>How NeXDaTaS stores the data of a scan</title>
+<defs><marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5c6470"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="30.0" y="30.0" width="230.0" height="170.0" rx="14" fill="#f3f6fd" stroke="#4f6fd8" stroke-width="2"/>
+<g transform="translate(122.0 48.6) scale(0.0719)" fill="#3b5bdb" color="#3b5bdb"><path fill="currentColor" d="M224 0a128 128 0 1 1 0 256a128 128 0 1 1 0-256m-45.7 304h91.4c11.8 0 23.4 1.2 34.5 3.3c-2.1 18.5 7.4 35.6 21.8 44.8c-16.6 10.6-26.7 31.6-20 53.3c4 12.9 9.4 25.5 16.4 37.6s15.2 23.1 24.4 33c15.7 16.9 39.6 18.4 57.2 8.7v.9c0 9.2 2.7 18.5 7.9 26.3l-382.2.1C13.3 512 0 498.7 0 482.3C0 383.8 79.8 304 178.3 304M436 218.2c0-7 4.5-13.3 11.3-14.8c10.5-2.4 21.5-3.7 32.7-3.7s22.2 1.3 32.7 3.7c6.8 1.5 11.3 7.8 11.3 14.8v30.6c7.9 3.4 15.4 7.7 22.3 12.8l24.9-14.3c6.1-3.5 13.7-2.7 18.5 2.4c7.6 8.1 14.3 17.2 20.1 27.2s10.3 20.4 13.5 31c2.1 6.7-1.1 13.7-7.2 17.2l-25 14.4c.4 4 .7 8.1.7 12.3s-.2 8.2-.7 12.3l25 14.4c6.1 3.5 9.2 10.5 7.2 17.2c-3.3 10.6-7.8 21-13.5 31s-12.5 19.1-20.1 27.2c-4.8 5.1-12.5 5.9-18.5 2.4L546.3 442c-6.9 5.1-14.3 9.4-22.3 12.8v30.6c0 7-4.5 13.3-11.3 14.8c-10.5 2.4-21.5 3.7-32.7 3.7s-22.2-1.3-32.7-3.7c-6.8-1.5-11.3-7.8-11.3-14.8v-30.5c-8-3.4-15.6-7.7-22.5-12.9l-24.7 14.3c-6.1 3.5-13.7 2.7-18.5-2.4c-7.6-8.1-14.3-17.2-20.1-27.2s-10.3-20.4-13.5-31c-2.1-6.7 1.1-13.7 7.2-17.2l24.8-14.3c-.4-4.1-.7-8.2-.7-12.4s.2-8.3.7-12.4L343.8 325c-6.1-3.5-9.2-10.5-7.2-17.2c3.3-10.6 7.7-21 13.5-31s12.5-19.1 20.1-27.2c4.8-5.1 12.4-5.9 18.5-2.4l24.8 14.3c6.9-5.1 14.5-9.4 22.5-12.9v-30.5zm92.1 133.5a48.1 48.1 0 1 0-96.1 0a48.1 48.1 0 1 0 96.1 0"/></g>
+<text x="145.0" y="118.0" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#1f2937" text-anchor="middle">You</text>
+<text x="145.0" y="140.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" fill="#374151" text-anchor="middle">start a scan,</text>
+<text x="145.0" y="162.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" fill="#374151" text-anchor="middle">e.g. ascan</text>
+<rect x="335.0" y="30.0" width="230.0" height="170.0" rx="14" fill="#f3f6fd" stroke="#4f6fd8" stroke-width="2"/>
+<g transform="translate(427.0 46.6) scale(0.0799)" fill="#3b5bdb" color="#3b5bdb"><path fill="currentColor" d="M64 0C28.7 0 0 28.7 0 64v288c0 35.3 28.7 64 64 64h176l-10.7 32H160c-17.7 0-32 14.3-32 32s14.3 32 32 32h256c17.7 0 32-14.3 32-32s-14.3-32-32-32h-69.3L336 416h176c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64zm448 64v224H64V64z"/></g>
+<text x="450.0" y="118.0" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#1f2937" text-anchor="middle">Control software</text>
+<text x="450.0" y="140.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" fill="#374151" text-anchor="middle">Sardana or BLISS</text>
+<text x="450.0" y="162.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" fill="#374151" text-anchor="middle">runs the scan</text>
+<rect x="640.0" y="30.0" width="230.0" height="170.0" rx="14" fill="#f3f6fd" stroke="#4f6fd8" stroke-width="2"/>
+<g transform="translate(732.0 44.0) scale(0.0898)" fill="#3b5bdb" color="#3b5bdb"><path fill="currentColor" d="M160 32c0-17.7 14.3-32 32-32h32c17.7 0 32 14.3 32 32c17.7 0 32 14.3 32 32v224c0 17.7-14.3 32-32 32c0 17.7-14.3 32-32 32h-32c-17.7 0-32-14.3-32-32c-17.7 0-32-14.3-32-32V64c0-17.7 14.3-32 32-32M32 448h288c70.7 0 128-57.3 128-128s-57.3-128-128-128v-64c106 0 192 86 192 192c0 49.2-18.5 94-48.9 128H480c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32m80-64h192c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16"/></g>
+<text x="755.0" y="118.0" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#1f2937" text-anchor="middle">Beamline devices</text>
+<text x="755.0" y="140.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" fill="#374151" text-anchor="middle">motors, counters,</text>
+<text x="755.0" y="162.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" fill="#374151" text-anchor="middle">detectors</text>
+<rect x="30.0" y="360.0" width="230.0" height="170.0" rx="14" fill="#f3f6fd" stroke="#4f6fd8" stroke-width="2"/>
+<g transform="translate(122.0 374.0) scale(0.0898)" fill="#3b5bdb" color="#3b5bdb"><path fill="currentColor" d="M152.1 38.2c9.9 8.9 10.7 24 1.8 33.9l-72 80c-4.4 4.9-10.6 7.8-17.2 7.9s-12.9-2.4-17.6-7L7 113c-9.3-9.4-9.3-24.6 0-34s24.6-9.4 33.9 0L63 101.1l55.1-61.2c8.9-9.9 24-10.7 33.9-1.8zm0 160c9.9 8.9 10.7 24 1.8 33.9l-72 80c-4.4 4.9-10.6 7.8-17.2 7.9s-12.9-2.4-17.6-7L7 273c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L63 261.2l55.1-61.2c8.9-9.9 24-10.7 33.9-1.8zM224 96c0-17.7 14.3-32 32-32h224c17.7 0 32 14.3 32 32s-14.3 32-32 32H256c-17.7 0-32-14.3-32-32m0 160c0-17.7 14.3-32 32-32h224c17.7 0 32 14.3 32 32s-14.3 32-32 32H256c-17.7 0-32-14.3-32-32m-64 160c0-17.7 14.3-32 32-32h288c17.7 0 32 14.3 32 32s-14.3 32-32 32H192c-17.7 0-32-14.3-32-32M48 368a48 48 0 1 1 0 96a48 48 0 1 1 0-96"/></g>
+<text x="145.0" y="448.0" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#1f2937" text-anchor="middle">Configuration</text>
+<text x="145.0" y="470.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" fill="#374151" text-anchor="middle">what to store</text>
+<text x="145.0" y="492.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" fill="#374151" text-anchor="middle">and where</text>
+<rect x="335.0" y="360.0" width="230.0" height="170.0" rx="14" fill="#f3f6fd" stroke="#4f6fd8" stroke-width="2"/>
+<g transform="translate(427.0 374.0) scale(0.0898)" fill="#3b5bdb" color="#3b5bdb"><path fill="currentColor" d="M471.6 21.7c-21.9-21.9-57.3-21.9-79.2 0l-30.1 30l97.9 97.9l30.1-30.1c21.9-21.9 21.9-57.3 0-79.2zm-299.2 220c-6.1 6.1-10.8 13.6-13.5 21.9l-29.6 88.8c-2.9 8.6-.6 18.1 5.8 24.6s15.9 8.7 24.6 5.8l88.8-29.6c8.2-2.7 15.7-7.4 21.9-13.5l167.3-167.4l-98-98zM96 64c-53 0-96 43-96 96v256c0 53 43 96 96 96h256c53 0 96-43 96-96v-96c0-17.7-14.3-32-32-32s-32 14.3-32 32v96c0 17.7-14.3 32-32 32H96c-17.7 0-32-14.3-32-32V160c0-17.7 14.3-32 32-32h96c17.7 0 32-14.3 32-32s-14.3-32-32-32z"/></g>
+<text x="450.0" y="448.0" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#1f2937" text-anchor="middle">NeXus writer</text>
+<text x="450.0" y="470.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" fill="#374151" text-anchor="middle">collects the data,</text>
+<text x="450.0" y="492.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" fill="#374151" text-anchor="middle">writes the file</text>
+<rect x="640.0" y="360.0" width="230.0" height="170.0" rx="14" fill="#eefaf1" stroke="#2f9e44" stroke-width="2"/>
+<g transform="translate(737.8 374.0) scale(0.0898)" fill="#2b8a3e" color="#2b8a3e"><path fill="currentColor" d="M64 0C28.7 0 0 28.7 0 64v384c0 35.3 28.7 64 64 64h256c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0zm192 0v128h128zM112 256h160c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16m0 64h160c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16m0 64h160c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16"/></g>
+<text x="755.0" y="448.0" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#1f2937" text-anchor="middle">NeXus file</text>
+<text x="755.0" y="470.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" fill="#374151" text-anchor="middle">data and metadata</text>
+<text x="755.0" y="492.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" fill="#374151" text-anchor="middle">of the experiment</text>
+<path d="M 260.0 115.0 L 331.0 115.0" fill="none" stroke="#5c6470" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<path d="M 565.0 115.0 L 636.0 115.0" fill="none" stroke="#5c6470" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<path d="M 450.0 200.0 L 450.0 356.0" fill="none" stroke="#5c6470" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<path d="M 260.0 445.0 L 331.0 445.0" fill="none" stroke="#5c6470" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<path d="M 565.0 445.0 L 636.0 445.0" fill="none" stroke="#5c6470" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<path d="M 680.0 200.0 L 535.0 356.0" fill="none" stroke="#5c6470" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<path d="M 825.0 200.0 L 825.0 356.0" fill="none" stroke="#5c6470" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrowhead)"/>
+<rect x="561.9" y="77.0" width="81.2" height="28.0" rx="6" fill="white" fill-opacity="0.92"/>
+<text x="602.5" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-style="italic" fill="#374151" text-anchor="middle">controls</text>
+<rect x="396.8" y="256.0" width="106.4" height="48.0" rx="6" fill="white" fill-opacity="0.92"/>
+<text x="450.0" y="275.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-style="italic" fill="#374151" text-anchor="middle">scan steps,</text>
+<text x="450.0" y="295.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-style="italic" fill="#374151" text-anchor="middle">client data</text>
+<rect x="244.3" y="407.0" width="106.4" height="28.0" rx="6" fill="white" fill-opacity="0.92"/>
+<text x="297.5" y="426.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-style="italic" fill="#374151" text-anchor="middle">file layout</text>
+<rect x="614.4" y="248.0" width="81.2" height="48.0" rx="6" fill="white" fill-opacity="0.92"/>
+<text x="655.0" y="267.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-style="italic" fill="#374151" text-anchor="middle">measured</text>
+<text x="655.0" y="287.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-style="italic" fill="#374151" text-anchor="middle">values</text>
+<rect x="769.2" y="286.0" width="131.6" height="48.0" rx="6" fill="white" fill-opacity="0.92"/>
+<text x="835.0" y="305.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-style="italic" fill="#374151" text-anchor="middle">large detector</text>
+<text x="835.0" y="325.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-style="italic" fill="#374151" text-anchor="middle">images, linked</text>
+</svg>

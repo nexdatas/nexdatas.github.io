@@ -8,6 +8,28 @@ structure of the files and the origin of every stored value are described
 by XML configurations, while dedicated servers take care of the
 configurations and of the data IO.
 
+How it works
+------------
+
+.. figure:: files/overview.svg
+   :alt: You start a scan in the control software, which controls the
+         beamline devices and tells the NeXus writer about every scan step.
+         The writer collects the measured values and writes them into
+         a NeXus file, laid out as given by the configuration.
+   :width: 100%
+   :align: center
+
+#. **You** start a scan, e.g. ``ascan`` in Sardana or BLISS.
+#. **The control software** moves the motors, counts and triggers the
+   detectors, and tells the NeXus writer when the scan starts, at every
+   scan step and when it ends.
+#. **The configuration** tells the writer which data to store, where in the
+   file and from which devices or databases to read them.
+#. **The NeXus writer** collects the measured values and writes them, with
+   the metadata of the experiment, into the **NeXus file**.
+#. Large detector images are written by the detectors themselves and linked
+   into the NeXus file.
+
 Goals
 -----
 
@@ -56,6 +78,16 @@ Goals
   h5cpp (python-pninexus); h5redis additionally publishes the data to
   blissdata.
 
+.. figure:: files/components.svg
+   :alt: Components such as a detector, a monochromator, a sample or the
+         default component are prepared once. You select the ones for your
+         experiment and they are merged into one file layout.
+   :width: 100%
+   :align: center
+
+   Components are prepared once by the beamline staff. For every
+   experiment you only select the required ones.
+
 Components
 ----------
 
@@ -78,42 +110,6 @@ How they work together is shown in :doc:`diagrams`.
 The importance of the client
 ============================
 
-.. mermaid::
-
-   flowchart TB
-       User(["User / beamline staff"])
-       GUI["nxselector<br/>Component Selector"]
-       Sel["NXSRecSelector<br/>Selector Server"]
-       CS["NXSConfigServer<br/>Configuration Server"]
-       CDB[("MySQL: components<br/>and datasources")]
-       Sardana["Sardana<br/>with NeXus recorder"]
-       BLISS["BLISS session"]
-       W["NXSDataWriter<br/>Data Writer"]
-       BW["nxsblisswriter"]
-       HW["Hardware servers<br/>Tango / Sardana / EPICS"]
-       DB[("Databases")]
-       Exp["Experiment hardware<br/>and detectors"]
-       Storage[("NeXus files")]
-
-       User --> GUI
-       User --> Sardana
-       User --> BLISS
-       GUI --> Sel
-       Sel <--> CS
-       CS <--> CDB
-       Sel -- "XML configuration" --> Sardana
-       Sel -- "XML configuration" --> BLISS
-       Sardana -- "commands,<br/>client data" --> W
-       BLISS -- "scan data via<br/>blissdata" --> BW
-       Sardana -- "control" --> HW
-       BLISS -- "control" --> HW
-       HW --> Exp
-       W -- "reads" --> HW
-       W --> DB
-       W --> Storage
-       BW --> Storage
-       Exp -- "detector files,<br/>linked" --> Storage
-
 All operations carried out on a beamline are orchestrated by the control
 client (CC), the software operated by the beamline scientists and the
 users, e.g. a Sardana MacroServer with its macros or a BLISS session.
@@ -133,3 +129,11 @@ Therefore, NeXDaTaS takes over this job: the CC only selects the
 configuration, sends commands and its own data, while the Data Writer, or
 nxsblisswriter for BLISS, reads the other data by itself and writes the
 NeXus files.
+
+A detailed overview of the servers and programs is given in
+:doc:`diagrams`.
+
+.. rubric:: Picture credits
+
+The icons are from `Font Awesome Free <https://fontawesome.com>`__,
+licensed under `CC BY 4.0 <https://creativecommons.org/licenses/by/4.0/>`__.
