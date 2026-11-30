@@ -737,7 +737,9 @@ publisher of Sardana.</p>
     BLISS[&quot;BLISS session&quot;]
     W[&quot;NXSDataWriter&lt;br/&gt;Data Writer&quot;]
     BD[(&quot;blissdata&quot;)]
-    BW[&quot;nxsblisswriter&quot;]
+    BW[&quot;NXSBlissWriter&quot;]
+    FW[&quot;FIOBlissWriter&quot;]
+    FIO[(&quot;FIO files&quot;)]
     HW[&quot;Hardware servers&lt;br/&gt;Tango / Sardana / EPICS&quot;]
     DB[(&quot;Databases&quot;)]
     Exp[&quot;Experiment hardware&lt;br/&gt;and detectors&quot;]
@@ -755,6 +757,8 @@ publisher of Sardana.</p>
     BLISS -- &quot;publishes&lt;br/&gt;scans&quot; --&gt; BD
     Sardana -. &quot;publishes scans&lt;br/&gt;(blissdata publisher)&quot; .-&gt; BD
     BD -- &quot;blissdata&lt;br/&gt;scans&quot; --&gt; BW
+    BD -- &quot;blissdata&lt;br/&gt;scans&quot; --&gt; FW
+    FW --&gt; FIO
     Sardana -- &quot;control&quot; --&gt; HW
     BLISS -- &quot;control&quot; --&gt; HW
     HW --&gt; Exp

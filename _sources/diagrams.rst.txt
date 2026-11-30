@@ -24,7 +24,9 @@ publisher of Sardana.
        BLISS["BLISS session"]
        W["NXSDataWriter<br/>Data Writer"]
        BD[("blissdata")]
-       BW["nxsblisswriter"]
+       BW["NXSBlissWriter"]
+       FW["FIOBlissWriter"]
+       FIO[("FIO files")]
        HW["Hardware servers<br/>Tango / Sardana / EPICS"]
        DB[("Databases")]
        Exp["Experiment hardware<br/>and detectors"]
@@ -42,6 +44,8 @@ publisher of Sardana.
        BLISS -- "publishes<br/>scans" --> BD
        Sardana -. "publishes scans<br/>(blissdata publisher)" .-> BD
        BD -- "blissdata<br/>scans" --> BW
+       BD -- "blissdata<br/>scans" --> FW
+       FW --> FIO
        Sardana -- "control" --> HW
        BLISS -- "control" --> HW
        HW --> Exp
