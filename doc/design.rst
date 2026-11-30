@@ -521,45 +521,54 @@ Sequence diagrams
 Recording a scan
 ----------------
 
-A Sardana scan with the NeXus recorder (sardana-nxs-recorder). The recorder
-gets the XML configuration of the selected components from the Selector
-Server (NXSRecSelector), which creates it with the Configuration Server
-(NXSConfigServer), and writes the data with the Data Writer (NXSDataWriter).
-The states of the Data Writer are given in brackets.
+A Sardana scan with the NeXus recorder (sardana-nxs-recorder). At the start
+of the scan, the recorder gets the XML configuration of the selected
+components from the Selector Server (NXSRecSelector), which creates it with
+the Configuration Server (NXSConfigServer)
 
 .. mermaid::
 
    sequenceDiagram
-       actor User
        participant MS as MacroServer
        participant Rec as NeXus recorder
        participant Sel as NXSRecSelector
        participant CS as NXSConfigServer
-       participant W as NXSDataWriter
 
-       User->>MS: scan macro, e.g. ascan
+       Note over MS: scan macro,<br/>e.g. ascan
        MS->>Rec: startRecordList
-       Rec->>Sel: fetchProfile, importMntGrp / updateMntGrp
-       Rec->>Sel: createDynamicComponent, updateConfigVariables
-       Rec->>Sel: createWriterConfiguration(components)
-       Sel->>CS: CreateConfiguration(components)
+       Rec->>Sel: fetchProfile,<br/>importMntGrp / updateMntGrp
+       Rec->>Sel: createDynamicComponent,<br/>updateConfigVariables
+       Rec->>Sel: createWriterConfiguration<br/>(components)
+       Sel->>CS: CreateConfiguration<br/>(components)
        CS-->>Sel: XMLString
        Sel-->>Rec: XML configuration
-       Rec->>W: FileName, OpenFile [ON to OPEN]
-       Rec->>W: XMLSettings = XML configuration
-       Rec->>W: JSONRecord = INIT client data
-       Rec->>W: OpenEntry [OPEN to EXTRACT]
+
+Then it writes the scan data with the Data Writer (NXSDataWriter). The
+states of the Data Writer are given in brackets.
+
+.. mermaid::
+
+   sequenceDiagram
+       participant MS as MacroServer
+       participant Rec as NeXus recorder
+       participant W as NXSDataWriter
+       participant Sel as NXSRecSelector
+
+       Rec->>W: FileName, OpenFile<br/>[ON to OPEN]
+       Rec->>W: XMLSettings =<br/>XML configuration
+       Rec->>W: JSONRecord =<br/>INIT client data
+       Rec->>W: OpenEntry<br/>[OPEN to EXTRACT]
        Note over W: creates the NeXus tree,<br/>writes INIT data
        loop every scan point
            MS->>Rec: addRecord
-           Rec->>W: Record(JSON client data)
+           Rec->>W: Record<br/>(JSON client data)
            Note over W: appends STEP data
        end
        MS->>Rec: endRecordList
-       Rec->>W: JSONRecord = FINAL client data
-       Rec->>W: CloseEntry [EXTRACT to OPEN]
+       Rec->>W: JSONRecord =<br/>FINAL client data
+       Rec->>W: CloseEntry<br/>[EXTRACT to OPEN]
        Note over W: writes FINAL data,<br/>creates virtual datasets
-       Rec->>W: CloseFile [OPEN to ON]
+       Rec->>W: CloseFile<br/>[OPEN to ON]
        Rec->>Sel: removeDynamicComponent
 
 ``OpenEntryAsynch``, ``RecordAsynch`` and ``CloseEntryAsynch`` do the same
@@ -580,10 +589,10 @@ configuration.
        participant CS as NXSConfigServer
        participant DB as MySQL database
 
-       Sel->>CS: Variables, STEPDataSources, LinkDataSources,<br/>ExtraLinkDataSources, CanFailDataSources
+       Sel->>CS: Variables, STEPDataSources,<br/>LinkDataSources,<br/>ExtraLinkDataSources,<br/>CanFailDataSources
        Sel->>CS: CreateConfiguration(components)
-       CS->>DB: components, their dependent components<br/>and datasources
-       DB-->>CS: XML of components and datasources
+       CS->>DB: components,<br/>their dependent components<br/>and datasources
+       DB-->>CS: XML of components<br/>and datasources
        Note over CS: replaces $var.name by Variables
        Note over CS: replaces $datasources.name<br/>by datasource XML
        Note over CS: merges the components,<br/>switches STEPDataSources to STEP,<br/>adds links of LinkDataSources to NXdata,<br/>sets canfail of CanFailDataSources
@@ -601,14 +610,14 @@ attribute or from the JSON argument of ``Record``.
 .. mermaid::
 
    sequenceDiagram
-       participant Rec as Client, e.g. NeXus recorder
+       participant Rec as Client,<br/>e.g. NeXus recorder
        participant W as NXSDataWriter
        participant T as Tango servers
        participant D as Databases
 
        Rec->>W: Record(JSON client data)
        par TANGO datasources
-           W->>T: read attributes, commands, properties
+           W->>T: read attributes,<br/>commands, properties
            T-->>W: values
        and DB datasources
            W->>D: queries
