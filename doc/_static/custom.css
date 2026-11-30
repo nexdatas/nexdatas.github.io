@@ -2,3 +2,8 @@
 pre.mermaid {
     overflow-x: auto;
 }
+
+/* pages with diagrams use the whole page width */
+.bd-main .bd-content .bd-article-container:has(pre.mermaid) {
+    max-width: 100%;
+}

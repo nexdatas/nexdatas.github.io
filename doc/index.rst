@@ -14,6 +14,7 @@ Contents:
 
    project_goals
    design
+   diagrams
 
    
    

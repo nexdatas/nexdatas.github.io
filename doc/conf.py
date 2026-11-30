@@ -39,16 +39,7 @@ extensions = [
 # mermaid diagrams with larger fonts, scaled down only if wider than the page
 mermaid_init_config = {
     "startOnLoad": False,
-    "themeVariables": {"fontSize": "16px"},
-    "sequence": {
-        "actorFontSize": 16,
-        "messageFontSize": 16,
-        "noteFontSize": 15,
-        "width": 130,
-        "height": 55,
-        "actorMargin": 20,
-        "boxMargin": 12,
-    },
+    "fontSize": 20,
 }
 
 # Add any paths that contain templates here, relative to this directory.
@@ -132,6 +123,11 @@ html_theme_options = {
     "github_url": "https://github.com/nexdatas",
     "navigation_depth": 2,
     "show_toc_level": 2,
+    # wide diagrams: no "On this page" sidebar on the diagrams page
+    "secondary_sidebar_items": {
+        "**": ["page-toc", "edit-this-page", "sourcelink"],
+        "diagrams": [],
+    },
     "navbar_align": "left",
     "footer_start": ["copyright"],
     "footer_end": ["sphinx-version", "theme-version"],
