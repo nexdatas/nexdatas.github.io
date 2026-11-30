@@ -723,33 +723,74 @@ window.runMermaid = runMermaid;</script>
                   
   <section id="project-goals">
 <h1>Project goals<a class="headerlink" href="#project-goals" title="Link to this heading">#</a></h1>
-<p>The aim of this project is to implement a Tango server that manages data
-IO for synchrotron (and maybe neutron) beamlines. The server should
-satisfy the following requirements</p>
+<p>The aim of the project is to store the data of synchrotron (and neutron)
+beamline experiments in <a class="reference external" href="https://www.nexusformat.org">NeXus</a> files
+without putting the NeXus logic into the beamline control software. The
+structure of the files and the origin of every stored value are described
+by XML configurations, while dedicated servers take care of the
+configurations and of the data IO.</p>
+<section id="goals">
+<h2>Goals<a class="headerlink" href="#goals" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>remove responsibility for data IO
-from the beamline control client</p></li>
-<li><p>provide a simple configuration mechanism via NXDL</p></li>
-<li><p>read data from the following sources without client interaction</p></li>
-<li><p>SQL databases (MySQL, Postgres, Oracle, DB2, …)</p></li>
-<li><p>other TANGO servers</p></li>
-<li><p>JSON records (important for the interaction
-with the client and SARDANA)</p></li>
-<li><p>the first implementation of the server will be written in Python</p></li>
-<li><p>the communication model of the first implementation will be strictly synchronous
-(future version most probably will support other communication models too)</p></li>
-<li><p>the control client software has full control over the behavior of the server via
-TANGO commands</p></li>
-<li><p>only low data-rate sources will be handled directly by the server.
-High data-rate sources will write their data independently
-and additional software will add this data to the Nexus file produced by
-the server once the experiment is finished.</p></li>
+<li><p><strong>Data IO separated from the control client.</strong> The client only tells the
+writer when to open a file or an entry and when a scan point is recorded,
+and passes its own data as JSON. The whole NeXus logic is kept in the
+writer.</p></li>
+<li><p><strong>Configuration by XML.</strong> Files are described by the tags of the
+<a class="reference external" href="https://manual.nexusformat.org/nxdl.html">NXDL standard</a>, extended by
+tags for data sources, compression and virtual datasets, see
+<a class="reference internal" href="design.html"><span class="doc">NXDL extensions for data sources</span></a>.</p></li>
+<li><p><strong>Reusable components.</strong> Parts of the configuration, e.g. a detector or
+a monochromator, are prepared once as components with their datasources
+(by the Component Designer or the command-line tools) and stored in the
+Configuration Server. For every experiment the required components are
+selected (by the Component Selector and the Selector Server) and merged
+into one configuration.</p></li>
+<li><p><strong>Data read without client interaction</strong> from</p>
+<ul>
+<li><p>Tango servers – attributes, commands and properties,</p></li>
+<li><p>SQL databases – MySQL, PostgreSQL and Oracle,</p></li>
+<li><p>client JSON records, e.g. the scan data of Sardana,</p></li>
+<li><p>python scripts evaluating other datasources (PYEVAL),</p></li>
+<li><p>datasources of external python packages registered via JSON.</p></li>
 </ul>
-<p>The server should make it easy to implement control clients which write
-Nexus files as the entire Nexus logic is kept in the server. Clients
-only produce NXDL configurations or use third party tools for this job.
-The first Python implementation of this server will serve as a proof of
-concept.</p>
+</li>
+<li><p><strong>Data stored at the right time</strong> given by their strategies, i.e. when
+an entry is opened (<em>INIT</em>), at every scan point (<em>STEP</em>), when the entry
+is closed (<em>FINAL</em>) or by a post-processing program (<em>POSTRUN</em>).</p></li>
+<li><p><strong>Robust acquisition.</strong> Datasources marked by <em>canfail</em> do not stop the
+measurement when they cannot be read. The writer has synchronous and
+asynchronous commands.</p></li>
+<li><p><strong>High data rates.</strong> Detectors write their data into their own files,
+which are linked into the NeXus file by external links or virtual
+datasets.</p></li>
+<li><p><strong>Several control systems.</strong> Sardana scans are recorded by the NeXus
+recorder and the Data Writer, BLISS scans by nxsblisswriter, both with the
+same component configurations.</p></li>
+<li><p><strong>Several file backends.</strong> The Data Writer writes HDF5 files with h5py or
+h5cpp (python-pninexus); h5redis additionally publishes the data to
+blissdata.</p></li>
+</ul>
+</section>
+<section id="components">
+<h2>Components<a class="headerlink" href="#components" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Data Writer</strong> (NXSDataWriter) – Tango server writing NeXus files</p></li>
+<li><p><strong>Configuration Server</strong> (NXSConfigServer) – Tango server storing
+components and datasources in a MySQL database</p></li>
+<li><p><strong>Selector Server</strong> (NXSRecSelector) – Tango server selecting components
+and creating the configuration for a scan</p></li>
+<li><p><strong>Component Designer</strong> and <strong>Component Selector</strong> (nxselector) – GUIs
+for creating and selecting components</p></li>
+<li><p><strong>Sardana recorder</strong> (sardana-nxs-recorder) – NeXus recorder of Sardana
+scans</p></li>
+<li><p><strong>nxsblisswriter</strong> – writer of NeXus files from BLISS scans via
+blissdata</p></li>
+<li><p><strong>Command-line tools</strong> (nxstools) – creating components and datasources,
+configuring the servers, collecting and converting files</p></li>
+</ul>
+<p>How they work together is shown in <a class="reference internal" href="diagrams.html"><span class="doc">Sequence diagrams</span></a>.</p>
+</section>
 </section>
 <section id="the-importance-of-the-client">
 <h1>The importance of the client<a class="headerlink" href="#the-importance-of-the-client" title="Link to this heading">#</a></h1>
@@ -788,22 +829,23 @@ concept.</p>
     BW --&gt; Storage
     Exp -- &quot;detector files,&lt;br/&gt;linked&quot; --&gt; Storage
     </pre><p>All operations carried out on a beamline are orchestrated by the control
-client (CC), a software operated by the beamline-scientist and/or a
-user. Although the term client suggests that it is only a minor
-component aside from all the hardware control servers, databases, and
-whatever software is running on a beamline it is responsible for all the
-other components and tells them what to do at which point in time. In
-terms of an orchestra the CC is the director which tells each group of
-instruments or individual artist what to do at a certain point in time.</p>
+client (CC), the software operated by the beamline scientists and the
+users, e.g. a Sardana MacroServer with its macros or a BLISS session.
+Although the term client suggests that it is only a minor component aside
+from all the hardware control servers, databases and other software running
+on a beamline, it is responsible for all the other components and tells
+them what to do at which point in time. In terms of an orchestra, the CC is
+the conductor which tells each group of instruments or individual artist
+what to do at a certain point in time.</p>
 <p>It is important to understand the role of the CC in the entire software
-system on a beamline as it determines who is responsible for certain
-operations. The CC might be a simple single script running on the
-control PC which can is configured by the user before start or it might
-be a whole application of its own like SPEC or ONLINE. Historically it
-is the job of the CC to write the data recorded during the experiment
-(this is true at least for low rate data-sources). However, with the
-appearance of complex data formats like Nexus the IO code becomes more
-complex.</p>
+system of a beamline as it determines who is responsible for certain
+operations. Historically, it was the job of the CC to write the data
+recorded during the experiment. With complex data formats like NeXus, the IO
+code becomes complex, and every control client would have to implement it.
+Therefore, NeXDaTaS takes over this job: the CC only selects the
+configuration, sends commands and its own data, while the Data Writer, or
+nxsblisswriter for BLISS, reads the other data by itself and writes the
+NeXus files.</p>
 </section>
 
 
@@ -853,7 +895,11 @@ complex.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Project goals</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Project goals</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#goals">Goals</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#components">Components</a></li>
+</ul>
+</li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#the-importance-of-the-client">The importance of the client</a></li>
 </ul>
 
