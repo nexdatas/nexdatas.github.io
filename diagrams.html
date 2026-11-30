@@ -723,7 +723,9 @@ Server and the Selector Server work together, and how the data of
 the datasources described in <a class="reference internal" href="design.html"><span class="doc">NXDL extensions for data sources</span></a> are recorded.</p>
 <section id="system-overview">
 <h2>System overview<a class="headerlink" href="#system-overview" title="Link to this heading">#</a></h2>
-<p>The servers and programs of NeXDaTaS and their connections.</p>
+<p>The servers and programs of NeXDaTaS and their connections. <em>Blissdata
+scans</em> are scans published to blissdata, by BLISS or by the blissdata
+publisher of Sardana.</p>
 <pre  class="mermaid">
         flowchart TB
     User([&quot;User / beamline staff&quot;])
@@ -734,6 +736,7 @@ the datasources described in <a class="reference internal" href="design.html"><s
     Sardana[&quot;Sardana&lt;br/&gt;with NeXus recorder&quot;]
     BLISS[&quot;BLISS session&quot;]
     W[&quot;NXSDataWriter&lt;br/&gt;Data Writer&quot;]
+    BD[(&quot;blissdata&quot;)]
     BW[&quot;nxsblisswriter&quot;]
     HW[&quot;Hardware servers&lt;br/&gt;Tango / Sardana / EPICS&quot;]
     DB[(&quot;Databases&quot;)]
@@ -749,7 +752,9 @@ the datasources described in <a class="reference internal" href="design.html"><s
     Sel -- &quot;XML configuration&quot; --&gt; Sardana
     Sel -- &quot;XML configuration&quot; --&gt; BLISS
     Sardana -- &quot;commands,&lt;br/&gt;client data&quot; --&gt; W
-    BLISS -- &quot;scan data via&lt;br/&gt;blissdata&quot; --&gt; BW
+    BLISS -- &quot;publishes&lt;br/&gt;scans&quot; --&gt; BD
+    Sardana -. &quot;publishes scans&lt;br/&gt;(blissdata publisher)&quot; .-&gt; BD
+    BD -- &quot;blissdata&lt;br/&gt;scans&quot; --&gt; BW
     Sardana -- &quot;control&quot; --&gt; HW
     BLISS -- &quot;control&quot; --&gt; HW
     HW --&gt; Exp

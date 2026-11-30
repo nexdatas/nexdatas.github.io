@@ -8,7 +8,9 @@ the datasources described in :doc:`design` are recorded.
 System overview
 ---------------
 
-The servers and programs of NeXDaTaS and their connections.
+The servers and programs of NeXDaTaS and their connections. *Blissdata
+scans* are scans published to blissdata, by BLISS or by the blissdata
+publisher of Sardana.
 
 .. mermaid::
 
@@ -21,6 +23,7 @@ The servers and programs of NeXDaTaS and their connections.
        Sardana["Sardana<br/>with NeXus recorder"]
        BLISS["BLISS session"]
        W["NXSDataWriter<br/>Data Writer"]
+       BD[("blissdata")]
        BW["nxsblisswriter"]
        HW["Hardware servers<br/>Tango / Sardana / EPICS"]
        DB[("Databases")]
@@ -36,7 +39,9 @@ The servers and programs of NeXDaTaS and their connections.
        Sel -- "XML configuration" --> Sardana
        Sel -- "XML configuration" --> BLISS
        Sardana -- "commands,<br/>client data" --> W
-       BLISS -- "scan data via<br/>blissdata" --> BW
+       BLISS -- "publishes<br/>scans" --> BD
+       Sardana -. "publishes scans<br/>(blissdata publisher)" .-> BD
+       BD -- "blissdata<br/>scans" --> BW
        Sardana -- "control" --> HW
        BLISS -- "control" --> HW
        HW --> Exp

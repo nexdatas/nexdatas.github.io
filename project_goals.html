@@ -426,8 +426,9 @@ asynchronous commands.</p></li>
 which are linked into the NeXus file by external links or virtual
 datasets.</p></li>
 <li><p><strong>Several control systems.</strong> Sardana scans are recorded by the NeXus
-recorder and the Data Writer, BLISS scans by nxsblisswriter, both with the
-same component configurations.</p></li>
+recorder and the Data Writer. <em>Blissdata scans</em>, i.e. scans published to
+blissdata by BLISS or by the blissdata publisher of Sardana, are written
+by nxsblisswriter. Both use the same component configurations.</p></li>
 <li><p><strong>Several file backends.</strong> The Data Writer writes HDF5 files with h5py or
 h5cpp (python-pninexus); h5redis additionally publishes the data to
 blissdata.</p></li>
@@ -453,8 +454,8 @@ and creating the configuration for a scan</p></li>
 for creating and selecting components</p></li>
 <li><p><strong>Sardana recorder</strong> (sardana-nxs-recorder) – NeXus recorder of Sardana
 scans</p></li>
-<li><p><strong>nxsblisswriter</strong> – writer of NeXus files from BLISS scans via
-blissdata</p></li>
+<li><p><strong>nxsblisswriter</strong> – writer of NeXus files from blissdata scans,
+published by BLISS or Sardana</p></li>
 <li><p><strong>Command-line tools</strong> (nxstools) – creating components and datasources,
 configuring the servers, collecting and converting files</p></li>
 </ul>
@@ -479,8 +480,8 @@ recorded during the experiment. With complex data formats like NeXus, the IO
 code becomes complex, and every control client would have to implement it.
 Therefore, NeXDaTaS takes over this job: the CC only selects the
 configuration, sends commands and its own data, while the Data Writer, or
-nxsblisswriter for BLISS, reads the other data by itself and writes the
-NeXus files.</p>
+nxsblisswriter for blissdata scans, reads the other data by itself and
+writes the NeXus files.</p>
 <p>A detailed overview of the servers and programs is given in
 <a class="reference internal" href="diagrams.html"><span class="doc">Sequence diagrams</span></a>.</p>
 <p class="rubric">Picture credits</p>

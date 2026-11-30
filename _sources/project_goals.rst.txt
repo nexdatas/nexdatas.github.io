@@ -71,8 +71,9 @@ Goals
   datasets.
 
 * **Several control systems.** Sardana scans are recorded by the NeXus
-  recorder and the Data Writer, BLISS scans by nxsblisswriter, both with the
-  same component configurations.
+  recorder and the Data Writer. *Blissdata scans*, i.e. scans published to
+  blissdata by BLISS or by the blissdata publisher of Sardana, are written
+  by nxsblisswriter. Both use the same component configurations.
 
 * **Several file backends.** The Data Writer writes HDF5 files with h5py or
   h5cpp (python-pninexus); h5redis additionally publishes the data to
@@ -100,8 +101,8 @@ Components
   for creating and selecting components
 * **Sardana recorder** (sardana-nxs-recorder) -- NeXus recorder of Sardana
   scans
-* **nxsblisswriter** -- writer of NeXus files from BLISS scans via
-  blissdata
+* **nxsblisswriter** -- writer of NeXus files from blissdata scans,
+  published by BLISS or Sardana
 * **Command-line tools** (nxstools) -- creating components and datasources,
   configuring the servers, collecting and converting files
 
@@ -127,8 +128,8 @@ recorded during the experiment. With complex data formats like NeXus, the IO
 code becomes complex, and every control client would have to implement it.
 Therefore, NeXDaTaS takes over this job: the CC only selects the
 configuration, sends commands and its own data, while the Data Writer, or
-nxsblisswriter for BLISS, reads the other data by itself and writes the
-NeXus files.
+nxsblisswriter for blissdata scans, reads the other data by itself and
+writes the NeXus files.
 
 A detailed overview of the servers and programs is given in
 :doc:`diagrams`.
