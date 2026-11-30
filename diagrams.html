@@ -869,6 +869,51 @@ attribute or from the JSON argument of <code class="docutils literal notranslate
 recording when it cannot be read, the value is replaced by the maximum
 value of its type.</p>
 </section>
+<section id="recording-a-scan-with-h5maps">
+<h2>Recording a scan with h5maps<a class="headerlink" href="#recording-a-scan-with-h5maps" title="Link to this heading">#</a></h2>
+<p>Scans published to blissdata can carry <em>h5maps</em>, i.e. JSON descriptions of
+the HDF5 tree of their files, which refer to the data streams of the scan.
+The file is then written from blissdata, e.g. by blisswriter or
+NXSBlissWriter, while the NXS servers only describe it.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">senv</span> <span class="pre">BlissdataH5Map</span> <span class="pre">nxs</span></code> the NeXus recorder of Sardana runs the Data
+Writer in its h5map mode: the writer builds the NeXus tree from the XML
+configuration in memory and exports it to h5maps (the <code class="docutils literal notranslate"><span class="pre">h5map</span></code> writer of
+nxstools) instead of writing the file.</p>
+<pre  class="mermaid">
+        sequenceDiagram
+    participant MS as MacroServer&lt;br/&gt;(blissdata publisher)
+    participant Rec as NeXus recorder
+    participant W as Data Writer&lt;br/&gt;(h5map mode)
+    participant BD as blissdata
+    participant FW as blisswriter or&lt;br/&gt;NXSBlissWriter
+
+    MS-&gt;&gt;Rec: h5maps of the scan?
+    Rec-&gt;&gt;W: OpenEntry
+    Note over W: builds the tree in memory,&lt;br/&gt;reads INIT data
+    W--&gt;&gt;Rec: h5maps: INIT data,&lt;br/&gt;STEP fields as streams
+    Rec--&gt;&gt;MS: h5maps
+    MS-&gt;&gt;BD: new scan with h5maps&lt;br/&gt;in the scan info
+    BD--&gt;&gt;FW: new scan
+    loop every scan point
+        MS-&gt;&gt;BD: scan data streams
+        BD--&gt;&gt;FW: stream data
+    end
+    MS-&gt;&gt;Rec: end of the scan
+    Rec-&gt;&gt;W: CloseEntry
+    Note over W: reads FINAL data
+    W--&gt;&gt;Rec: h5maps with FINAL data
+    Rec--&gt;&gt;MS: final h5maps
+    MS-&gt;&gt;BD: final h5maps, close the scan
+    Note over FW: writes the NeXus file&lt;br/&gt;from the h5maps&lt;br/&gt;and the streams
+    </pre><p>h5maps are also used by</p>
+<ul class="simple">
+<li><p><strong>NXSBlissWriter</strong> – a blissdata scan without the XML configuration of the
+Data Writer is written as described by its h5maps,</p></li>
+<li><p><strong>NXSRecSelector</strong> – for BLISS scans, a hook adds the fields of the
+selected components, e.g. STEP fields as links to the BLISS data, to the
+h5maps of the scans.</p></li>
+</ul>
+</section>
 </section>
 
 

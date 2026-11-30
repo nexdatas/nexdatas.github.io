@@ -77,6 +77,12 @@ Goals
   FIOBlissWriter writes blissdata scans also as FIO files, i.e. simple text
   files.
 
+* **Files written from blissdata.** For blissdata scans the NeXus file can
+  also be described by *h5maps*, i.e. JSON descriptions of the file tree
+  referring to the data streams of the scan. The Data Writer exports the
+  configured tree to h5maps, and blisswriter or NXSBlissWriter writes the
+  file, see :doc:`diagrams`.
+
 * **Several file backends.** The Data Writer writes HDF5 files with h5py or
   h5cpp (python-pninexus); h5redis additionally publishes the data to
   blissdata.

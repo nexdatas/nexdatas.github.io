@@ -431,6 +431,11 @@ blissdata by BLISS or by the blissdata publisher of Sardana, are written
 by NXSBlissWriter. Both use the same component configurations.
 FIOBlissWriter writes blissdata scans also as FIO files, i.e. simple text
 files.</p></li>
+<li><p><strong>Files written from blissdata.</strong> For blissdata scans the NeXus file can
+also be described by <em>h5maps</em>, i.e. JSON descriptions of the file tree
+referring to the data streams of the scan. The Data Writer exports the
+configured tree to h5maps, and blisswriter or NXSBlissWriter writes the
+file, see <a class="reference internal" href="diagrams.html"><span class="doc">Sequence diagrams</span></a>.</p></li>
 <li><p><strong>Several file backends.</strong> The Data Writer writes HDF5 files with h5py or
 h5cpp (python-pninexus); h5redis additionally publishes the data to
 blissdata.</p></li>
