@@ -29,7 +29,7 @@
   <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 <link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -40,6 +40,364 @@
     <script src="_static/documentation_options.js?v=8d563738"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'design';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -349,25 +707,40 @@
                   
   <section id="nxdl-extensions-for-data-sources">
 <h1>NXDL extensions for data sources<a class="headerlink" href="#nxdl-extensions-for-data-sources" title="Link to this heading">#</a></h1>
-<p>In order to describe various data sources <a class="reference external" href="http://download.nexusformat.org/sphinx/nxdl.html">the NXDL
-standard</a> has been
-extended by XML tags listed below. Thus, <code class="docutils literal notranslate"><span class="pre">&lt;strategy</span> <span class="pre">/&gt;</span></code> and
-<code class="docutils literal notranslate"><span class="pre">&lt;datasource</span> <span class="pre">/&gt;</span></code> tags can be situated inside</p>
+<p>The NeXus Data Writer (nxswriter) creates NeXus files from XML
+configurations. They use the tags of <a class="reference external" href="https://manual.nexusformat.org/nxdl.html">the NXDL
+standard</a>, i.e. <code class="docutils literal notranslate"><span class="pre">&lt;group&gt;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&lt;field&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;attribute&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;link&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;dimensions&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;dim&gt;</span></code>,
+extended by tags which describe</p>
+<ul class="simple">
+<li><p>where and when the data are taken from – <code class="docutils literal notranslate"><span class="pre">&lt;strategy&gt;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">&lt;datasource&gt;</span></code> with its nested tags,</p></li>
+<li><p>how the data are stored – <code class="docutils literal notranslate"><span class="pre">&lt;filter&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;chunk&gt;</span></code>,</p></li>
+<li><p>virtual datasets – <code class="docutils literal notranslate"><span class="pre">&lt;vds&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;map&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;sourceview&gt;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&lt;selection&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;slab&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;slice&gt;</span></code>.</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">&lt;strategy</span> <span class="pre">/&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;datasource</span> <span class="pre">/&gt;</span></code> tags can be situated inside</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">&lt;field</span> <span class="pre">/&gt;</span></code> – for its value</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&lt;attribute</span> <span class="pre">/&gt;</span></code> – for its value</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&lt;dim</span> <span class="pre">/&gt;</span></code> – for  its value (from nxswriter v1.7.0)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;dim</span> <span class="pre">/&gt;</span></code> – for its value (from nxswriter v1.7.0)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&lt;link</span> <span class="pre">/&gt;</span></code> – for its target (from nxswriter v1.9.0)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;map</span> <span class="pre">/&gt;</span></code> – for the description of virtual dataset maps</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;slab</span> <span class="pre">/&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;slice</span> <span class="pre">/&gt;</span></code> – for their selections</p></li>
 </ul>
-<p>The other ones are nested inside <code class="docutils literal notranslate"><span class="pre">&lt;datasource/&gt;</span></code> tag.</p>
+<p>The other datasource tags are nested inside the <code class="docutils literal notranslate"><span class="pre">&lt;datasource/&gt;</span></code> tag.</p>
+<p>Groups can be given without a <code class="docutils literal notranslate"><span class="pre">name</span></code> attribute. Their names are then
+given by their types without the <code class="docutils literal notranslate"><span class="pre">NX</span></code> prefix, e.g. <code class="docutils literal notranslate"><span class="pre">entry</span></code> for
+<code class="docutils literal notranslate"><span class="pre">NXentry</span></code>. In the same way, link targets can contain groups given by
+their types, e.g. <code class="docutils literal notranslate"><span class="pre">/NXentry/NXinstrument/detector/data</span></code>.</p>
 <section id="the-strategy-tag">
 <h2>The <code class="docutils literal notranslate"><span class="pre">&lt;strategy&gt;</span></code> tag<a class="headerlink" href="#the-strategy-tag" title="Link to this heading">#</a></h2>
 <p>The <strong>strategy</strong> tag defines when and in which way the data is stored.
 An example of usage:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;energy&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;NX_FLOAT&quot;</span><span class="w"> </span><span class="na">units=</span><span class="s">&quot;GeV&quot;</span><span class="w"> </span><span class="nt">&gt;</span>
-<span class="w">  </span><span class="nt">&lt;strategy</span><span class="w"> </span><span class="na">mode=</span><span class="s">&quot;STEP&quot;</span><span class="w"> </span><span class="na">trigger=</span><span class="s">&quot;trigger1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">  </span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;CLIENT&quot;</span><span class="nt">&gt;</span>
-<span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;counter_1&quot;</span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"energy"</span><span class="w"> </span><span class="na">type=</span><span class="s">"NX_FLOAT"</span><span class="w"> </span><span class="na">units=</span><span class="s">"GeV"</span><span class="w"> </span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;strategy</span><span class="w"> </span><span class="na">mode=</span><span class="s">"STEP"</span><span class="w"> </span><span class="na">trigger=</span><span class="s">"trigger1"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"CLIENT"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">"counter_1"</span><span class="nt">/&gt;</span>
 <span class="w">  </span><span class="nt">&lt;/datasource&gt;</span>
 <span class="nt">&lt;/field&gt;</span>
 </pre></div>
@@ -383,50 +756,233 @@ An example of usage:</p>
 <li><p><em>CONFIG</em> before opening a new entry (used only for dimensions)</p></li>
 </ul>
 </li>
-<li><p><strong>trigger</strong> stands for the name of the related trigger in asynchronous <em>STEP</em> mode (optional)</p></li>
-<li><p><strong>grows</strong> selects which a field dimension grows of in the STEP mode. The default growing dimension is the first one, i.e. grows=1 (optional)</p></li>
-<li><p><strong>compression</strong> specifies filterID if data is compressed (optional)</p>
+<li><p><strong>trigger</strong> stands for the name of the related trigger in asynchronous
+<em>STEP</em> mode (optional)</p></li>
+<li><p><strong>grows</strong> selects which dimension of a field grows in the <em>STEP</em> mode.
+The default growing dimension is the first one, i.e. <code class="docutils literal notranslate"><span class="pre">grows=&quot;1&quot;</span></code>
+(optional)</p></li>
+<li><p><strong>compression</strong> specifies if and how data are compressed (optional)</p>
 <ul>
-<li><p>integer filterID</p></li>
-<li><p><em>true</em> data going to be compressed with deflate</p></li>
-<li><p><em>false</em> data stored without compression (default)</p></li>
+<li><p>an integer filter ID, e.g. <em>32008</em> for bitshuffle</p></li>
+<li><p><em>true</em> data are compressed with deflate</p></li>
+<li><p><em>false</em> data are stored without compression (default)</p></li>
 </ul>
 </li>
-<li><p><strong>compression_opts</strong> integer compression options (optional)</p>
-<ul>
-<li><p>list of integer compression options separated by comma</p></li>
-</ul>
-</li>
-<li><p><strong>rate</strong> compression rate for deflate (optional)</p>
-<ul>
-<li><p>from <em>0</em> to <em>9</em></p></li>
-</ul>
-</li>
-<li><p><strong>shuffle</strong> compression shuffle (optional)</p>
+<li><p><strong>compression_opts</strong> compression options of the filter, i.e. a list of
+integers separated by commas (optional)</p></li>
+<li><p><strong>rate</strong> compression rate for deflate, from <em>0</em> to <em>9</em> (optional)</p></li>
+<li><p><strong>shuffle</strong> shuffle filter before the compression (optional)</p>
 <ul>
 <li><p><em>true</em> shuffle enabled (default)</p></li>
 <li><p><em>false</em> shuffle disabled</p></li>
 </ul>
 </li>
-<li><p><strong>canfail</strong> specifies if during reading data exception should be thrown (optional)</p>
+<li><p><strong>canfail</strong> specifies what happens if the data cannot be read (optional)</p>
 <ul>
-<li><p><em>false</em> on error exception is raised (default)</p></li>
-<li><p><em>true</em> on error</p></li>
+<li><p><em>false</em> an exception is raised (default)</p></li>
+<li><p><em>true</em> a warning is printed and the record is filled by the maximum
+value of the record type</p></li>
 </ul>
 </li>
 </ul>
-<p>warning info is printed and the record is filled by a maximum value for
-the record type</p>
-<p>The <strong>content</strong> of the strategy tags is an label describing data merged
+<p>A <em>STEP</em> field with a datasource gets an additional growing dimension of
+length 0 at the position given by <strong>grows</strong>, e.g. a field with
+dimensions <code class="docutils literal notranslate"><span class="pre">4</span></code> and <code class="docutils literal notranslate"><span class="pre">5</span></code> is stored with the shape <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">4,</span> <span class="pre">5)</span></code>, which
+grows by one <code class="docutils literal notranslate"><span class="pre">4x5</span></code> image with every <em>record()</em> command.</p>
+<p>The <strong>content</strong> of the strategy tags is a label describing data merged
 into the H5 file by a post-processing program.</p>
 <p>An example of usage:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;energy&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;NX_FLOAT&quot;</span><span class="w"> </span><span class="na">units=</span><span class="s">&quot;GeV&quot;</span><span class="w"> </span><span class="nt">&gt;</span>
-<span class="w">  </span><span class="nt">&lt;strategy</span><span class="w"> </span><span class="na">mode=</span><span class="s">&quot;POSTRUN&quot;</span><span class="w"> </span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"energy"</span><span class="w"> </span><span class="na">type=</span><span class="s">"NX_FLOAT"</span><span class="w"> </span><span class="na">units=</span><span class="s">"GeV"</span><span class="w"> </span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;strategy</span><span class="w"> </span><span class="na">mode=</span><span class="s">"POSTRUN"</span><span class="w"> </span><span class="nt">&gt;</span>
 <span class="w">    </span>http://haso.desy.de:/data/energy.dat
 <span class="w">  </span><span class="nt">&lt;/strategy&gt;</span>
 <span class="nt">&lt;/field&gt;</span>
 </pre></div>
 </div>
+<section id="the-filter-tag">
+<h3>The <code class="docutils literal notranslate"><span class="pre">&lt;filter&gt;</span></code> tag<a class="headerlink" href="#the-filter-tag" title="Link to this heading">#</a></h3>
+<p>The <strong>filter</strong> tags inside the <strong>strategy</strong> tag define a chain of HDF5
+filters applied to the field data, e.g. for compression. The tag has the
+following attributes:</p>
+<ul class="simple">
+<li><p><strong>index</strong> position of the filter in the chain, the filters are applied
+in increasing order (optional, default <em>0</em>)</p></li>
+<li><p><strong>id</strong> integer ID of the HDF5 filter, e.g. <em>32008</em> for bitshuffle or
+<em>32001</em> for blosc (optional)</p></li>
+<li><p><strong>name</strong> name of a built-in HDF5 filter, i.e. <em>shuffle</em>, <em>deflate</em>,
+<em>nbit</em>, <em>fletcher32</em>, <em>szip</em> or <em>scaleoffset</em> (optional)</p></li>
+<li><p><strong>cd_values</strong> filter options, i.e. a list of integers separated by
+commas, e.g. the compression level of <em>deflate</em> (optional)</p></li>
+<li><p><strong>availability</strong> what happens if the filter is not available (optional)</p>
+<ul>
+<li><p><em>mandatory</em> writing fails (default)</p></li>
+<li><p><em>optional</em> the filter is skipped</p></li>
+</ul>
+</li>
+</ul>
+<p>Either <strong>id</strong> or <strong>name</strong> has to be given. An example of usage:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"data"</span><span class="w"> </span><span class="na">type=</span><span class="s">"NX_UINT32"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;dimensions</span><span class="w"> </span><span class="na">rank=</span><span class="s">"2"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;dim</span><span class="w"> </span><span class="na">index=</span><span class="s">"1"</span><span class="w"> </span><span class="na">value=</span><span class="s">"1024"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;dim</span><span class="w"> </span><span class="na">index=</span><span class="s">"2"</span><span class="w"> </span><span class="na">value=</span><span class="s">"1024"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/dimensions&gt;</span>
+<span class="w">  </span><span class="nt">&lt;strategy</span><span class="w"> </span><span class="na">mode=</span><span class="s">"STEP"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;filter</span><span class="w"> </span><span class="na">index=</span><span class="s">"0"</span><span class="w"> </span><span class="na">name=</span><span class="s">"shuffle"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;filter</span><span class="w"> </span><span class="na">index=</span><span class="s">"1"</span><span class="w"> </span><span class="na">id=</span><span class="s">"32008"</span><span class="w"> </span><span class="na">cd_values=</span><span class="s">"0,2"</span><span class="w"> </span><span class="na">availability=</span><span class="s">"optional"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/strategy&gt;</span>
+<span class="w">  </span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"CLIENT"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">"detector"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/datasource&gt;</span>
+<span class="nt">&lt;/field&gt;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="the-chunk-tag">
+<h2>The <code class="docutils literal notranslate"><span class="pre">&lt;chunk&gt;</span></code> tag<a class="headerlink" href="#the-chunk-tag" title="Link to this heading">#</a></h2>
+<p>The <strong>chunk</strong> tag defines the HDF5 chunk shape of a field. Like the
+<strong>dimensions</strong> tag it has a <strong>rank</strong> attribute and contains <code class="docutils literal notranslate"><span class="pre">&lt;dim&gt;</span></code>
+tags with the <strong>index</strong> (starting from 1) and <strong>value</strong> attributes. For
+<em>STEP</em> fields the growing dimension can be omitted, it is then chunked by 1.
+Without the <strong>chunk</strong> tag, the chunk shape is the field shape with the
+growing dimension of length 1.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">"data"</span><span class="w"> </span><span class="na">type=</span><span class="s">"NX_UINT32"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;dimensions</span><span class="w"> </span><span class="na">rank=</span><span class="s">"2"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;dim</span><span class="w"> </span><span class="na">index=</span><span class="s">"1"</span><span class="w"> </span><span class="na">value=</span><span class="s">"1024"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;dim</span><span class="w"> </span><span class="na">index=</span><span class="s">"2"</span><span class="w"> </span><span class="na">value=</span><span class="s">"1024"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/dimensions&gt;</span>
+<span class="w">  </span><span class="nt">&lt;chunk</span><span class="w"> </span><span class="na">rank=</span><span class="s">"2"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;dim</span><span class="w"> </span><span class="na">index=</span><span class="s">"1"</span><span class="w"> </span><span class="na">value=</span><span class="s">"256"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;dim</span><span class="w"> </span><span class="na">index=</span><span class="s">"2"</span><span class="w"> </span><span class="na">value=</span><span class="s">"256"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/chunk&gt;</span>
+<span class="w">  </span><span class="nt">&lt;strategy</span><span class="w"> </span><span class="na">mode=</span><span class="s">"STEP"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"CLIENT"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">"detector"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/datasource&gt;</span>
+<span class="nt">&lt;/field&gt;</span>
+</pre></div>
+</div>
+<p>stores the <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1024,</span> <span class="pre">1024)</span></code> field in chunks of <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">256,</span> <span class="pre">256)</span></code>.</p>
+</section>
+<section id="virtual-datasets">
+<h2>Virtual datasets<a class="headerlink" href="#virtual-datasets" title="Link to this heading">#</a></h2>
+<p>Data written into other files, e.g. by detectors, can be accessed via HDF5
+virtual datasets, which combine parts of source datasets into one dataset.</p>
+<section id="the-vds-tag">
+<h3>The <code class="docutils literal notranslate"><span class="pre">&lt;vds&gt;</span></code> tag<a class="headerlink" href="#the-vds-tag" title="Link to this heading">#</a></h3>
+<p>The <strong>vds</strong> tag creates a virtual dataset. Like the <strong>field</strong> tag it has
+the <strong>name</strong> and <strong>type</strong> attributes, other attributes, e.g. <strong>units</strong>,
+are stored as HDF5 attributes. Its <code class="docutils literal notranslate"><span class="pre">&lt;dimensions&gt;</span></code> define the shape of the
+virtual dataset and its <code class="docutils literal notranslate"><span class="pre">&lt;map&gt;</span></code> tags the source datasets. A <code class="docutils literal notranslate"><span class="pre">&lt;strategy&gt;</span></code>
+tag defines when the virtual dataset is created, <em>FINAL</em> by default.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;vds</span><span class="w"> </span><span class="na">name=</span><span class="s">"data"</span><span class="w"> </span><span class="na">type=</span><span class="s">"NX_INT32"</span><span class="w"> </span><span class="na">units=</span><span class="s">"counts"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;dimensions</span><span class="w"> </span><span class="na">rank=</span><span class="s">"2"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;dim</span><span class="w"> </span><span class="na">index=</span><span class="s">"1"</span><span class="w"> </span><span class="na">value=</span><span class="s">"10"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;dim</span><span class="w"> </span><span class="na">index=</span><span class="s">"2"</span><span class="w"> </span><span class="na">value=</span><span class="s">"5"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/dimensions&gt;</span>
+<span class="w">  </span><span class="nt">&lt;map</span><span class="w"> </span><span class="na">target=</span><span class="s">"scan_00001.h5://entry/data"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;dimensions</span><span class="w"> </span><span class="na">rank=</span><span class="s">"2"</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;dim</span><span class="w"> </span><span class="na">index=</span><span class="s">"1"</span><span class="w"> </span><span class="na">value=</span><span class="s">"5"</span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;dim</span><span class="w"> </span><span class="na">index=</span><span class="s">"2"</span><span class="w"> </span><span class="na">value=</span><span class="s">"5"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/dimensions&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/map&gt;</span>
+<span class="w">  </span><span class="nt">&lt;map</span><span class="w"> </span><span class="na">filename=</span><span class="s">"scan_00002.h5"</span><span class="w"> </span><span class="na">fieldpath=</span><span class="s">"/entry/data"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;dimensions</span><span class="w"> </span><span class="na">rank=</span><span class="s">"2"</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;dim</span><span class="w"> </span><span class="na">index=</span><span class="s">"1"</span><span class="w"> </span><span class="na">value=</span><span class="s">"5"</span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;dim</span><span class="w"> </span><span class="na">index=</span><span class="s">"2"</span><span class="w"> </span><span class="na">value=</span><span class="s">"5"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/dimensions&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/map&gt;</span>
+<span class="nt">&lt;/vds&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="the-map-tag">
+<h3>The <code class="docutils literal notranslate"><span class="pre">&lt;map&gt;</span></code> tag<a class="headerlink" href="#the-map-tag" title="Link to this heading">#</a></h3>
+<p>The <strong>map</strong> tag describes one block of the virtual dataset and its source.
+It has the following attributes:</p>
+<ul class="simple">
+<li><p><strong>target</strong> the source dataset, i.e. <code class="docutils literal notranslate"><span class="pre">file.h5://path</span></code>,
+<code class="docutils literal notranslate"><span class="pre">file.h5::/path</span></code>, <code class="docutils literal notranslate"><span class="pre">h5file:/...</span></code> or <code class="docutils literal notranslate"><span class="pre">/path</span></code> in the same file
+(optional)</p></li>
+<li><p><strong>filename</strong> the source file (optional)</p></li>
+<li><p><strong>fieldpath</strong> the path of the source dataset, <code class="docutils literal notranslate"><span class="pre">/data</span></code> by default
+(optional)</p></li>
+</ul>
+<p>Its <code class="docutils literal notranslate"><span class="pre">&lt;dimensions&gt;</span></code> define the shape of the block in the virtual dataset,
+a <code class="docutils literal notranslate"><span class="pre">&lt;selection&gt;</span></code> its position. Maps without a selection are stacked along
+the first dimension. A <code class="docutils literal notranslate"><span class="pre">&lt;sourceview&gt;</span></code> selects a part of the source
+dataset, otherwise the whole source dataset is used.</p>
+<p>The maps can also be provided by a datasource, e.g. by detector servers.
+Its value is a JSON list of maps given by targets or by dictionaries with
+the <strong>target</strong>, <strong>filename</strong>, <strong>fieldpath</strong>, <strong>shape</strong>, <strong>key</strong> (the
+selection in the virtual dataset), <strong>sourceshape</strong>, <strong>sourcekey</strong> (the
+selection of the source) and <strong>dtype</strong> keys. The strategy of such maps is
+<em>STEP</em> by default.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;vds</span><span class="w"> </span><span class="na">name=</span><span class="s">"counter"</span><span class="w"> </span><span class="na">type=</span><span class="s">"NX_FLOAT32"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;dimensions</span><span class="w"> </span><span class="na">rank=</span><span class="s">"2"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;map&gt;</span>
+<span class="w">    </span><span class="nt">&lt;strategy</span><span class="w"> </span><span class="na">mode=</span><span class="s">"STEP"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"TANGO"</span><span class="w"> </span><span class="na">name=</span><span class="s">"countermap"</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;device</span><span class="w"> </span><span class="na">member=</span><span class="s">"attribute"</span><span class="w"> </span><span class="na">name=</span><span class="s">"p/pilc/1"</span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">"CounterMap"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/datasource&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/map&gt;</span>
+<span class="nt">&lt;/vds&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="the-selection-slab-and-slice-tags">
+<h3>The <code class="docutils literal notranslate"><span class="pre">&lt;selection&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;slab&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;slice&gt;</span></code> tags<a class="headerlink" href="#the-selection-slab-and-slice-tags" title="Link to this heading">#</a></h3>
+<p>The <strong>selection</strong> tag, with the <strong>rank</strong> attribute, selects a part of a
+dataset by one <code class="docutils literal notranslate"><span class="pre">&lt;slab&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">&lt;slice&gt;</span></code> tag per dimension. Dimensions
+without them are selected entirely. Both tags have the <strong>index</strong> attribute
+of the dimension, starting from 1.</p>
+<p>The <strong>slab</strong> tag defines an HDF5 hyperslab, i.e. the attributes</p>
+<ul class="simple">
+<li><p><strong>offset</strong> the first element (default <em>0</em>)</p></li>
+<li><p><strong>block</strong> the size of a block (default <em>1</em>)</p></li>
+<li><p><strong>count</strong> the number of blocks (default <em>1</em>)</p></li>
+<li><p><strong>stride</strong> the distance between the blocks (default <em>1</em>)</p></li>
+</ul>
+<p>The <strong>slice</strong> tag defines a python-like slice, i.e. the attributes</p>
+<ul class="simple">
+<li><p><strong>start</strong> the first element (optional)</p></li>
+<li><p><strong>stop</strong> the element after the last one (optional)</p></li>
+<li><p><strong>step</strong> the distance between the elements (optional)</p></li>
+</ul>
+<p>Their values can also be provided by datasources with JSON lists, i.e.
+<code class="docutils literal notranslate"><span class="pre">[offset,</span> <span class="pre">block,</span> <span class="pre">count,</span> <span class="pre">stride]</span></code> or <code class="docutils literal notranslate"><span class="pre">[start,</span> <span class="pre">stop,</span> <span class="pre">step]</span></code>.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;map</span><span class="w"> </span><span class="na">target=</span><span class="s">"scan_00001.h5://entry/data"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;selection</span><span class="w"> </span><span class="na">rank=</span><span class="s">"2"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;slab</span><span class="w"> </span><span class="na">index=</span><span class="s">"1"</span><span class="w"> </span><span class="na">offset=</span><span class="s">"5"</span><span class="w"> </span><span class="na">block=</span><span class="s">"5"</span><span class="w"> </span><span class="na">count=</span><span class="s">"1"</span><span class="w"> </span><span class="na">stride=</span><span class="s">"1"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/selection&gt;</span>
+<span class="nt">&lt;/map&gt;</span>
+</pre></div>
+</div>
+<p>places the source into the rows <code class="docutils literal notranslate"><span class="pre">5</span></code> to <code class="docutils literal notranslate"><span class="pre">9</span></code> of the virtual dataset.</p>
+</section>
+<section id="the-sourceview-tag">
+<h3>The <code class="docutils literal notranslate"><span class="pre">&lt;sourceview&gt;</span></code> tag<a class="headerlink" href="#the-sourceview-tag" title="Link to this heading">#</a></h3>
+<p>The <strong>sourceview</strong> tag inside the <strong>map</strong> tag selects a part of the source
+dataset. It contains the <code class="docutils literal notranslate"><span class="pre">&lt;dimensions&gt;</span></code> of the source dataset and a
+<code class="docutils literal notranslate"><span class="pre">&lt;selection&gt;</span></code>, e.g.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;map</span><span class="w"> </span><span class="na">target=</span><span class="s">"raw.h5://entry/line"</span><span class="w"> </span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;dimensions</span><span class="w"> </span><span class="na">rank=</span><span class="s">"1"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;dim</span><span class="w"> </span><span class="na">index=</span><span class="s">"1"</span><span class="w"> </span><span class="na">value=</span><span class="s">"4"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/dimensions&gt;</span>
+<span class="w">  </span><span class="nt">&lt;sourceview&gt;</span>
+<span class="w">    </span><span class="nt">&lt;dimensions</span><span class="w"> </span><span class="na">rank=</span><span class="s">"1"</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;dim</span><span class="w"> </span><span class="na">index=</span><span class="s">"1"</span><span class="w"> </span><span class="na">value=</span><span class="s">"8"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/dimensions&gt;</span>
+<span class="w">    </span><span class="nt">&lt;selection</span><span class="w"> </span><span class="na">rank=</span><span class="s">"1"</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;slice</span><span class="w"> </span><span class="na">index=</span><span class="s">"1"</span><span class="w"> </span><span class="na">start=</span><span class="s">"0"</span><span class="w"> </span><span class="na">stop=</span><span class="s">"8"</span><span class="w"> </span><span class="na">step=</span><span class="s">"2"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/selection&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/sourceview&gt;</span>
+<span class="nt">&lt;/map&gt;</span>
+</pre></div>
+</div>
+<p>maps every second element of the source dataset into the virtual dataset.</p>
+</section>
 </section>
 <section id="the-datasource-tag">
 <h2>The <code class="docutils literal notranslate"><span class="pre">&lt;datasource&gt;</span></code> tag<a class="headerlink" href="#the-datasource-tag" title="Link to this heading">#</a></h2>
@@ -434,7 +990,7 @@ into the H5 file by a post-processing program.</p>
 can be one of built types, i.e. <em>CLIENT</em>, <em>TANGO</em>, <em>DB</em>, <em>PYEVAL</em> or
 external ones – defined in external python package and registered via
 JSON data.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">&lt;datasouce&gt;</span></code> tag acquires the following attributes:</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">&lt;datasource&gt;</span></code> tag acquires the following attributes:</p>
 <ul class="simple">
 <li><p><strong>type</strong> related to a type of data source with possible values:</p>
 <ul>
@@ -452,20 +1008,21 @@ JSON data.</p>
 <h2><em>CLIENT</em> datasource<a class="headerlink" href="#client-datasource" title="Link to this heading">#</a></h2>
 <p>The CLIENT datasource allows to read data from client JSON strings. It
 should contain a <code class="docutils literal notranslate"><span class="pre">&lt;record</span> <span class="pre">/&gt;</span></code> tag. An example of usage:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;CLIENT&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;exp_c01&quot;</span><span class="nt">&gt;</span>
-<span class="w">  </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;counter_1&quot;</span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"CLIENT"</span><span class="w"> </span><span class="na">name=</span><span class="s">"exp_c01"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">"counter_1"</span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/datasource&gt;</span>
 </pre></div>
 </div>
 <section id="record">
 <h3><code class="docutils literal notranslate"><span class="pre">&lt;record&gt;</span></code><a class="headerlink" href="#record" title="Link to this heading">#</a></h3>
 <p>The <strong>record</strong> tag defines the fetched data by its name. It has an
-attrbute</p>
+attribute</p>
 <ul class="simple">
-<li><p><strong>name</strong> which for the <em>CLIENT</em> data source type denotes a name of the data in the JSON string.</p></li>
+<li><p><strong>name</strong> which for the <em>CLIENT</em> data source type denotes a name of the
+data in the JSON string.</p></li>
 </ul>
 <p>An example of usage:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;Position&quot;</span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">"Position"</span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
 </section>
@@ -475,9 +1032,9 @@ attrbute</p>
 <p>The TANGO datasource allows to read data from other TANGO devices. It
 should contain <code class="docutils literal notranslate"><span class="pre">&lt;device/&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;record/&gt;</span></code> tags. An example of
 usage:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;TANGO&quot;</span><span class="nt">&gt;</span>
-<span class="w">  </span><span class="nt">&lt;device</span><span class="w"> </span><span class="na">hostname=</span><span class="s">&quot;haso.desy.de&quot;</span><span class="w"> </span><span class="na">member=</span><span class="s">&quot;attribute&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;p09/motor/exp.01&quot;</span><span class="w"> </span><span class="na">port=</span><span class="s">&quot;10000&quot;</span><span class="w"> </span><span class="na">encoding=</span><span class="s">&quot;LIMA_VIDEO_IMAGE&quot;</span><span class="nt">/&gt;</span>
-<span class="w">  </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;Position&quot;</span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"TANGO"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;device</span><span class="w"> </span><span class="na">hostname=</span><span class="s">"haso.desy.de"</span><span class="w"> </span><span class="na">member=</span><span class="s">"attribute"</span><span class="w"> </span><span class="na">name=</span><span class="s">"p09/motor/exp.01"</span><span class="w"> </span><span class="na">port=</span><span class="s">"10000"</span><span class="w"> </span><span class="na">encoding=</span><span class="s">"LIMA_VIDEO_IMAGE"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">"Position"</span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/datasource&gt;</span>
 </pre></div>
 </div>
@@ -500,14 +1057,15 @@ data. It has the following attributes:</p>
 <li><p><strong>group</strong> tango group name (optional)</p></li>
 </ul>
 <p>If <strong>group</strong> attribute is defined data of the same group is read
-simultaneously and only ones during one experimental step.</p>
+simultaneously and only once during one experimental step.</p>
 </section>
 <section id="id1">
 <h3><code class="docutils literal notranslate"><span class="pre">&lt;record&gt;</span></code><a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
 <p>The <strong>record</strong> tag defines the fetched data by its name. It has an
-attrbute</p>
+attribute</p>
 <ul class="simple">
-<li><p><strong>name</strong> which for the <em>TANGO</em> data source type a name of the tango class member.</p></li>
+<li><p><strong>name</strong> which for the <em>TANGO</em> data source type is a name of the tango
+class member.</p></li>
 </ul>
 </section>
 </section>
@@ -516,9 +1074,9 @@ attrbute</p>
 <p>The DB datasource allows to read data from accessible databases. It
 should contain <code class="docutils literal notranslate"><span class="pre">&lt;database</span> <span class="pre">/&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;query&gt;</span></code> tags. An example of
 usage:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;DB&quot;</span><span class="nt">&gt;</span>
-<span class="w">  </span><span class="nt">&lt;database</span><span class="w"> </span><span class="na">dbname=</span><span class="s">&quot;tango&quot;</span><span class="w"> </span><span class="na">dbtype=</span><span class="s">&quot;MYSQL&quot;</span><span class="w"> </span><span class="na">hostname=</span><span class="s">&quot;haso.desy.de&quot;</span><span class="nt">/&gt;</span>
-<span class="w">  </span><span class="nt">&lt;query</span><span class="w"> </span><span class="na">format=</span><span class="s">&quot;SPECTRUM&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"DB"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;database</span><span class="w"> </span><span class="na">dbname=</span><span class="s">"tango"</span><span class="w"> </span><span class="na">dbtype=</span><span class="s">"MYSQL"</span><span class="w"> </span><span class="na">hostname=</span><span class="s">"haso.desy.de"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;query</span><span class="w"> </span><span class="na">format=</span><span class="s">"SPECTRUM"</span><span class="nt">&gt;</span>
 <span class="w">    </span>SELECT<span class="w"> </span>pid<span class="w"> </span>FROM<span class="w"> </span>device<span class="w"> </span>limit<span class="w"> </span>10
 <span class="w">  </span><span class="nt">&lt;/query&gt;</span>
 <span class="nt">&lt;/datasource&gt;</span>
@@ -527,7 +1085,7 @@ usage:</p>
 <section id="database">
 <h3><code class="docutils literal notranslate"><span class="pre">&lt;database&gt;</span></code><a class="headerlink" href="#database" title="Link to this heading">#</a></h3>
 <p>The <strong>database</strong> tag specifies parameters to connect to the required
-database. It acquires the attirbutes</p>
+database. It acquires the attributes</p>
 <ul class="simple">
 <li><p><strong>dbtype</strong> describing a type of the database, i.e.</p>
 <ul>
@@ -542,7 +1100,8 @@ database. It acquires the attirbutes</p>
 <li><p><strong>user</strong> denoting a user name (optional)</p></li>
 <li><p><strong>passwd</strong> being a user password (optional)</p></li>
 <li><p><strong>mycnf</strong> defining a location of the my.cnf file with MySQL database access configuration (optional)</p></li>
-<li><p><strong>node</strong> corresponding to a node parameter for the ORACLE database(optional)</p></li>
+<li><p><strong>mode</strong> connection mode of the ORACLE database, passed to the Oracle
+client library (optional)</p></li>
 </ul>
 <p>The <strong>content</strong> of the database tag defines Oracle DSN string (optional)</p>
 </section>
@@ -561,9 +1120,9 @@ has one attribute</p>
 </ul>
 <p>The <strong>content</strong> of the query tags is the SQL query</p>
 <p>Another example of usage:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;DB&quot;</span><span class="nt">&gt;</span>
-<span class="w">  </span><span class="nt">&lt;database</span><span class="w"> </span><span class="na">dbname=</span><span class="s">&quot;mydb&quot;</span><span class="w"> </span><span class="na">dbtype=</span><span class="s">&quot;PGSQL&quot;</span><span class="nt">/&gt;</span>
-<span class="w">  </span><span class="nt">&lt;query</span><span class="w"> </span><span class="na">format=</span><span class="s">&quot;IMAGE&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"DB"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;database</span><span class="w"> </span><span class="na">dbname=</span><span class="s">"mydb"</span><span class="w"> </span><span class="na">dbtype=</span><span class="s">"PGSQL"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;query</span><span class="w"> </span><span class="na">format=</span><span class="s">"IMAGE"</span><span class="nt">&gt;</span>
 <span class="w">    </span>SELECT<span class="w"> </span>*<span class="w"> </span>FROM<span class="w"> </span>weather<span class="w"> </span>limit<span class="w"> </span>3
 <span class="w">  </span><span class="nt">&lt;/query&gt;</span>
 <span class="nt">&lt;/datasource&gt;</span>
@@ -575,18 +1134,18 @@ has one attribute</p>
 <h2><em>PYEVAL</em> datasource<a class="headerlink" href="#pyeval-datasource" title="Link to this heading">#</a></h2>
 <p>The PYEVAL datasource allows to read data from other datasources and
 evaluate it by a user python script. An example of usage:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;PYEVAL&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"PYEVAL"</span><span class="nt">&gt;</span>
 
-<span class="w">  </span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;TANGO&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;position&quot;</span><span class="nt">&gt;</span>
-<span class="w">    </span><span class="nt">&lt;device</span><span class="w"> </span><span class="na">hostname=</span><span class="s">&quot;haso.desy.de&quot;</span><span class="w"> </span><span class="na">member=</span><span class="s">&quot;attribute&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;p09/motor/exp.01&quot;</span><span class="w"> </span><span class="na">port=</span><span class="s">&quot;10000&quot;</span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;Position&quot;</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"TANGO"</span><span class="w"> </span><span class="na">name=</span><span class="s">"position"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;device</span><span class="w"> </span><span class="na">hostname=</span><span class="s">"haso.desy.de"</span><span class="w"> </span><span class="na">member=</span><span class="s">"attribute"</span><span class="w"> </span><span class="na">name=</span><span class="s">"p09/motor/exp.01"</span><span class="w"> </span><span class="na">port=</span><span class="s">"10000"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">"Position"</span><span class="nt">/&gt;</span>
 <span class="w">  </span><span class="nt">&lt;/datasource&gt;</span>
 
-<span class="w">  </span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;CLIENT&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;shift&quot;</span><span class="nt">&gt;</span>
-<span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;exp_c01&quot;</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;datasource</span><span class="w"> </span><span class="na">type=</span><span class="s">"CLIENT"</span><span class="w"> </span><span class="na">name=</span><span class="s">"shift"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;record</span><span class="w"> </span><span class="na">name=</span><span class="s">"exp_c01"</span><span class="nt">/&gt;</span>
 <span class="w">  </span><span class="nt">&lt;/datasource&gt;</span>
 
-<span class="w">  </span><span class="nt">&lt;result</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;finalposition&quot;</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;result</span><span class="w"> </span><span class="na">name=</span><span class="s">"finalposition"</span><span class="nt">&gt;</span>
 <span class="w">    </span>ds.finalposition<span class="w"> </span>=<span class="w"> </span>ds.position<span class="w"> </span>+<span class="w"> </span>ds.shift
 <span class="w">  </span><span class="nt">&lt;/result&gt;</span>
 
@@ -603,18 +1162,111 @@ ds.<strong>name</strong>.</p>
 <section id="result">
 <h3><code class="docutils literal notranslate"><span class="pre">&lt;result&gt;</span></code><a class="headerlink" href="#result" title="Link to this heading">#</a></h3>
 <p>The <strong>result</strong> contains python script which evaluates input data. It has
-the following attribute:
-* <strong>name</strong> corresponding to a result name. It
-is related to python script variable by <em>ds.**name**</em>. The default
-value <strong>name</strong>=”result”. (optional)</p>
+the following attribute:</p>
+<ul class="simple">
+<li><p><strong>name</strong> corresponding to a result name, which is related to the python
+script variable <code class="docutils literal notranslate"><span class="pre">ds.name</span></code>. The default value is <code class="docutils literal notranslate"><span class="pre">result</span></code>. (optional)</p></li>
+</ul>
 </section>
 </section>
 </section>
 <section id="sequence-diagrams">
 <h1>Sequence diagrams<a class="headerlink" href="#sequence-diagrams" title="Link to this heading">#</a></h1>
-<img alt="_images/basic_server_client_communication.png" src="_images/basic_server_client_communication.png" />
-<img alt="_images/configuration.png" src="_images/configuration.png" />
-<img alt="_images/recording_data.png" src="_images/recording_data.png" />
+<section id="recording-a-scan">
+<h2>Recording a scan<a class="headerlink" href="#recording-a-scan" title="Link to this heading">#</a></h2>
+<p>A Sardana scan with the NeXus recorder (sardana-nxs-recorder). The recorder
+gets the XML configuration of the selected components from the Selector
+Server (NXSRecSelector), which creates it with the Configuration Server
+(NXSConfigServer), and writes the data with the Data Writer (NXSDataWriter).
+The states of the Data Writer are given in brackets.</p>
+<pre  class="mermaid">
+        sequenceDiagram
+    actor User
+    participant MS as MacroServer
+    participant Rec as NeXus recorder
+    participant Sel as NXSRecSelector
+    participant CS as NXSConfigServer
+    participant W as NXSDataWriter
+
+    User-&gt;&gt;MS: scan macro, e.g. ascan
+    MS-&gt;&gt;Rec: startRecordList
+    Rec-&gt;&gt;Sel: fetchProfile, importMntGrp / updateMntGrp
+    Rec-&gt;&gt;Sel: createDynamicComponent, updateConfigVariables
+    Rec-&gt;&gt;Sel: createWriterConfiguration(components)
+    Sel-&gt;&gt;CS: CreateConfiguration(components)
+    CS--&gt;&gt;Sel: XMLString
+    Sel--&gt;&gt;Rec: XML configuration
+    Rec-&gt;&gt;W: FileName, OpenFile [ON to OPEN]
+    Rec-&gt;&gt;W: XMLSettings = XML configuration
+    Rec-&gt;&gt;W: JSONRecord = INIT client data
+    Rec-&gt;&gt;W: OpenEntry [OPEN to EXTRACT]
+    Note over W: creates the NeXus tree,&lt;br/&gt;writes INIT data
+    loop every scan point
+        MS-&gt;&gt;Rec: addRecord
+        Rec-&gt;&gt;W: Record(JSON client data)
+        Note over W: appends STEP data
+    end
+    MS-&gt;&gt;Rec: endRecordList
+    Rec-&gt;&gt;W: JSONRecord = FINAL client data
+    Rec-&gt;&gt;W: CloseEntry [EXTRACT to OPEN]
+    Note over W: writes FINAL data,&lt;br/&gt;creates virtual datasets
+    Rec-&gt;&gt;W: CloseFile [OPEN to ON]
+    Rec-&gt;&gt;Sel: removeDynamicComponent
+    </pre><p><code class="docutils literal notranslate"><span class="pre">OpenEntryAsynch</span></code>, <code class="docutils literal notranslate"><span class="pre">RecordAsynch</span></code> and <code class="docutils literal notranslate"><span class="pre">CloseEntryAsynch</span></code> do the same
+in the background, the Data Writer is in the <em>RUNNING</em> state until they
+finish.</p>
+</section>
+<section id="creating-the-configuration">
+<h2>Creating the configuration<a class="headerlink" href="#creating-the-configuration" title="Link to this heading">#</a></h2>
+<p>The Configuration Server stores components and datasources in a MySQL
+database. <code class="docutils literal notranslate"><span class="pre">CreateConfiguration</span></code> merges the components into one XML
+configuration.</p>
+<pre  class="mermaid">
+        sequenceDiagram
+    participant Sel as NXSRecSelector
+    participant CS as NXSConfigServer
+    participant DB as MySQL database
+
+    Sel-&gt;&gt;CS: Variables, STEPDataSources, LinkDataSources,&lt;br/&gt;ExtraLinkDataSources, CanFailDataSources
+    Sel-&gt;&gt;CS: CreateConfiguration(components)
+    CS-&gt;&gt;DB: components, their dependent components&lt;br/&gt;and datasources
+    DB--&gt;&gt;CS: XML of components and datasources
+    Note over CS: replaces $var.name by Variables
+    Note over CS: replaces $datasources.name&lt;br/&gt;by datasource XML
+    Note over CS: merges the components,&lt;br/&gt;switches STEPDataSources to STEP,&lt;br/&gt;adds links of LinkDataSources to NXdata,&lt;br/&gt;sets canfail of CanFailDataSources
+    CS--&gt;&gt;Sel: XMLString
+    </pre></section>
+<section id="recording-data">
+<h2>Recording data<a class="headerlink" href="#recording-data" title="Link to this heading">#</a></h2>
+<p>The Data Writer reads the data of the datasources when their strategies
+apply, i.e. <em>INIT</em> data in <code class="docutils literal notranslate"><span class="pre">OpenEntry</span></code>, <em>STEP</em> data in every <code class="docutils literal notranslate"><span class="pre">Record</span></code>
+and <em>FINAL</em> data in <code class="docutils literal notranslate"><span class="pre">CloseEntry</span></code>. Datasources of one strategy are read in
+parallel by a thread pool. <em>CLIENT</em> data are taken from the <code class="docutils literal notranslate"><span class="pre">JSONRecord</span></code>
+attribute or from the JSON argument of <code class="docutils literal notranslate"><span class="pre">Record</span></code>.</p>
+<pre  class="mermaid">
+        sequenceDiagram
+    participant Rec as Client, e.g. NeXus recorder
+    participant W as NXSDataWriter
+    participant T as Tango servers
+    participant D as Databases
+
+    Rec-&gt;&gt;W: Record(JSON client data)
+    par TANGO datasources
+        W-&gt;&gt;T: read attributes, commands, properties
+        T--&gt;&gt;W: values
+    and DB datasources
+        W-&gt;&gt;D: queries
+        D--&gt;&gt;W: values
+    and CLIENT datasources
+        Note over W: values from the JSON client data
+    end
+    Note over W: PYEVAL datasources evaluate&lt;br/&gt;their scripts with the values&lt;br/&gt;of their datasources
+    Note over W: writes the values,&lt;br/&gt;STEP fields grow by one record
+    W--&gt;&gt;Rec: done
+    </pre><p>A datasource with <code class="docutils literal notranslate"><span class="pre">canfail=&quot;true&quot;</span></code> in its strategy does not stop the
+recording when it cannot be read, the value is replaced by the maximum
+value of its type.</p>
+</section>
 </section>
 
 
@@ -656,7 +1308,18 @@ value <strong>name</strong>=”result”. (optional)</p>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">NXDL extensions for data sources</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-strategy-tag">The <code class="docutils literal notranslate"><span class="pre">&lt;strategy&gt;</span></code> tag</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-strategy-tag">The <code class="docutils literal notranslate"><span class="pre">&lt;strategy&gt;</span></code> tag</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-filter-tag">The <code class="docutils literal notranslate"><span class="pre">&lt;filter&gt;</span></code> tag</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-chunk-tag">The <code class="docutils literal notranslate"><span class="pre">&lt;chunk&gt;</span></code> tag</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#virtual-datasets">Virtual datasets</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-vds-tag">The <code class="docutils literal notranslate"><span class="pre">&lt;vds&gt;</span></code> tag</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-map-tag">The <code class="docutils literal notranslate"><span class="pre">&lt;map&gt;</span></code> tag</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-selection-slab-and-slice-tags">The <code class="docutils literal notranslate"><span class="pre">&lt;selection&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;slab&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;slice&gt;</span></code> tags</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-sourceview-tag">The <code class="docutils literal notranslate"><span class="pre">&lt;sourceview&gt;</span></code> tag</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-datasource-tag">The <code class="docutils literal notranslate"><span class="pre">&lt;datasource&gt;</span></code> tag</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#client-datasource"><em>CLIENT</em> datasource</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#record"><code class="docutils literal notranslate"><span class="pre">&lt;record&gt;</span></code></a></li>
@@ -679,7 +1342,12 @@ value <strong>name</strong>=”result”. (optional)</p>
 </li>
 </ul>
 </li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#sequence-diagrams">Sequence diagrams</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#sequence-diagrams">Sequence diagrams</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recording-a-scan">Recording a scan</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-the-configuration">Creating the configuration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recording-data">Recording data</a></li>
+</ul>
+</li>
 </ul>
 
   </nav></div>
@@ -733,7 +1401,7 @@ value <strong>name</strong>=”result”. (optional)</p>
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
   </p>
 </div>
       
