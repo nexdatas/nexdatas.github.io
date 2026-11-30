@@ -3,7 +3,7 @@ pre.mermaid {
     overflow-x: auto;
 }
 
-/* pages with diagrams use the whole page width */
-.bd-main .bd-content .bd-article-container:has(pre.mermaid) {
+/* the sequence diagrams page uses the whole page width */
+.bd-main .bd-content .bd-article-container:has(#sequence-diagrams) {
     max-width: 100%;
 }
