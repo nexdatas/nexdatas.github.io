@@ -1,0 +1,4 @@
+/* wide sequence diagrams scroll instead of overflowing the page */
+pre.mermaid {
+    overflow-x: auto;
+}
