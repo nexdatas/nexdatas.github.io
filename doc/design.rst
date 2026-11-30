@@ -1,17 +1,33 @@
 NXDL extensions for data sources
 ================================
 
-In order to describe various data sources `the NXDL
-standard <http://download.nexusformat.org/sphinx/nxdl.html>`__ has been
-extended by XML tags listed below. Thus, ``<strategy />`` and
-``<datasource />`` tags can be situated inside
+The NeXus Data Writer (nxswriter) creates NeXus files from XML
+configurations. They use the tags of `the NXDL
+standard <https://manual.nexusformat.org/nxdl.html>`__, i.e. ``<group>``,
+``<field>``, ``<attribute>``, ``<link>``, ``<dimensions>`` and ``<dim>``,
+extended by tags which describe
+
+* where and when the data are taken from -- ``<strategy>`` and
+  ``<datasource>`` with its nested tags,
+* how the data are stored -- ``<filter>`` and ``<chunk>``,
+* virtual datasets -- ``<vds>``, ``<map>``, ``<sourceview>``,
+  ``<selection>``, ``<slab>`` and ``<slice>``.
+
+The ``<strategy />`` and ``<datasource />`` tags can be situated inside
 
 * ``<field />`` -- for its value
 * ``<attribute />`` -- for its value
-* ``<dim />`` -- for  its value (from nxswriter v1.7.0)
+* ``<dim />`` -- for its value (from nxswriter v1.7.0)
 * ``<link />`` -- for its target (from nxswriter v1.9.0)
+* ``<map />`` -- for the description of virtual dataset maps
+* ``<slab />`` and ``<slice />`` -- for their selections
 
-The other ones are nested inside ``<datasource/>`` tag.
+The other datasource tags are nested inside the ``<datasource/>`` tag.
+
+Groups can be given without a ``name`` attribute. Their names are then
+given by their types without the ``NX`` prefix, e.g. ``entry`` for
+``NXentry``. In the same way, link targets can contain groups given by
+their types, e.g. ``/NXentry/NXinstrument/detector/data``.
 
 The ``<strategy>`` tag
 ----------------------
@@ -38,38 +54,41 @@ The tag can have the following attributes:
   * *POSTRUN* during post-processing stage
   * *CONFIG* before opening a new entry (used only for dimensions)
 
-* **trigger** stands for the name of the related trigger in asynchronous *STEP* mode (optional)
+* **trigger** stands for the name of the related trigger in asynchronous
+  *STEP* mode (optional)
 
-* **grows** selects which a field dimension grows of in the STEP mode. The default growing dimension is the first one, i.e. grows=1 (optional)
+* **grows** selects which dimension of a field grows in the *STEP* mode.
+  The default growing dimension is the first one, i.e. ``grows="1"``
+  (optional)
 
-* **compression** specifies filterID if data is compressed (optional)
+* **compression** specifies if and how data are compressed (optional)
 
-  * integer filterID
-  * *true* data going to be compressed with deflate
-  * *false* data stored without compression (default)
+  * an integer filter ID, e.g. *32008* for bitshuffle
+  * *true* data are compressed with deflate
+  * *false* data are stored without compression (default)
 
-* **compression_opts** integer compression options (optional)
+* **compression_opts** compression options of the filter, i.e. a list of
+  integers separated by commas (optional)
 
-  * list of integer compression options separated by comma
+* **rate** compression rate for deflate, from *0* to *9* (optional)
 
-* **rate** compression rate for deflate (optional)
-
-  * from *0* to *9*
-
-* **shuffle** compression shuffle (optional)
+* **shuffle** shuffle filter before the compression (optional)
 
   * *true* shuffle enabled (default)
   * *false* shuffle disabled
 
-* **canfail** specifies if during reading data exception should be thrown (optional)
+* **canfail** specifies what happens if the data cannot be read (optional)
 
-  * *false* on error exception is raised (default)
-  * *true* on error
+  * *false* an exception is raised (default)
+  * *true* a warning is printed and the record is filled by the maximum
+    value of the record type
 
-warning info is printed and the record is filled by a maximum value for
-the record type
+A *STEP* field with a datasource gets an additional growing dimension of
+length 0 at the position given by **grows**, e.g. a field with
+dimensions ``4`` and ``5`` is stored with the shape ``(0, 4, 5)``, which
+grows by one ``4x5`` image with every *record()* command.
 
-The **content** of the strategy tags is an label describing data merged
+The **content** of the strategy tags is a label describing data merged
 into the H5 file by a post-processing program.
 
 An example of usage:
@@ -82,6 +101,212 @@ An example of usage:
       </strategy>
     </field>
 
+The ``<filter>`` tag
+~~~~~~~~~~~~~~~~~~~~
+
+The **filter** tags inside the **strategy** tag define a chain of HDF5
+filters applied to the field data, e.g. for compression. The tag has the
+following attributes:
+
+* **index** position of the filter in the chain, the filters are applied
+  in increasing order (optional, default *0*)
+
+* **id** integer ID of the HDF5 filter, e.g. *32008* for bitshuffle or
+  *32001* for blosc (optional)
+
+* **name** name of a built-in HDF5 filter, i.e. *shuffle*, *deflate*,
+  *nbit*, *fletcher32*, *szip* or *scaleoffset* (optional)
+
+* **cd_values** filter options, i.e. a list of integers separated by
+  commas, e.g. the compression level of *deflate* (optional)
+
+* **availability** what happens if the filter is not available (optional)
+
+  * *mandatory* writing fails (default)
+  * *optional* the filter is skipped
+
+Either **id** or **name** has to be given. An example of usage:
+
+.. code-block:: xml
+
+    <field name="data" type="NX_UINT32">
+      <dimensions rank="2">
+        <dim index="1" value="1024"/>
+        <dim index="2" value="1024"/>
+      </dimensions>
+      <strategy mode="STEP">
+        <filter index="0" name="shuffle"/>
+        <filter index="1" id="32008" cd_values="0,2" availability="optional"/>
+      </strategy>
+      <datasource type="CLIENT">
+        <record name="detector"/>
+      </datasource>
+    </field>
+
+The ``<chunk>`` tag
+-------------------
+
+The **chunk** tag defines the HDF5 chunk shape of a field. Like the
+**dimensions** tag it has a **rank** attribute and contains ``<dim>``
+tags with the **index** (starting from 1) and **value** attributes. For
+*STEP* fields the growing dimension can be omitted, it is then chunked by 1.
+Without the **chunk** tag, the chunk shape is the field shape with the
+growing dimension of length 1.
+
+.. code-block:: xml
+
+    <field name="data" type="NX_UINT32">
+      <dimensions rank="2">
+        <dim index="1" value="1024"/>
+        <dim index="2" value="1024"/>
+      </dimensions>
+      <chunk rank="2">
+        <dim index="1" value="256"/>
+        <dim index="2" value="256"/>
+      </chunk>
+      <strategy mode="STEP"/>
+      <datasource type="CLIENT">
+        <record name="detector"/>
+      </datasource>
+    </field>
+
+stores the ``(0, 1024, 1024)`` field in chunks of ``(1, 256, 256)``.
+
+Virtual datasets
+----------------
+
+Data written into other files, e.g. by detectors, can be accessed via HDF5
+virtual datasets, which combine parts of source datasets into one dataset.
+
+The ``<vds>`` tag
+~~~~~~~~~~~~~~~~~
+
+The **vds** tag creates a virtual dataset. Like the **field** tag it has
+the **name** and **type** attributes, other attributes, e.g. **units**,
+are stored as HDF5 attributes. Its ``<dimensions>`` define the shape of the
+virtual dataset and its ``<map>`` tags the source datasets. A ``<strategy>``
+tag defines when the virtual dataset is created, *FINAL* by default.
+
+.. code-block:: xml
+
+    <vds name="data" type="NX_INT32" units="counts">
+      <dimensions rank="2">
+        <dim index="1" value="10"/>
+        <dim index="2" value="5"/>
+      </dimensions>
+      <map target="scan_00001.h5://entry/data">
+        <dimensions rank="2">
+          <dim index="1" value="5"/>
+          <dim index="2" value="5"/>
+        </dimensions>
+      </map>
+      <map filename="scan_00002.h5" fieldpath="/entry/data">
+        <dimensions rank="2">
+          <dim index="1" value="5"/>
+          <dim index="2" value="5"/>
+        </dimensions>
+      </map>
+    </vds>
+
+The ``<map>`` tag
+~~~~~~~~~~~~~~~~~
+
+The **map** tag describes one block of the virtual dataset and its source.
+It has the following attributes:
+
+* **target** the source dataset, i.e. ``file.h5://path``,
+  ``file.h5::/path``, ``h5file:/...`` or ``/path`` in the same file
+  (optional)
+
+* **filename** the source file (optional)
+
+* **fieldpath** the path of the source dataset, ``/data`` by default
+  (optional)
+
+Its ``<dimensions>`` define the shape of the block in the virtual dataset,
+a ``<selection>`` its position. Maps without a selection are stacked along
+the first dimension. A ``<sourceview>`` selects a part of the source
+dataset, otherwise the whole source dataset is used.
+
+The maps can also be provided by a datasource, e.g. by detector servers.
+Its value is a JSON list of maps given by targets or by dictionaries with
+the **target**, **filename**, **fieldpath**, **shape**, **key** (the
+selection in the virtual dataset), **sourceshape**, **sourcekey** (the
+selection of the source) and **dtype** keys. The strategy of such maps is
+*STEP* by default.
+
+.. code-block:: xml
+
+    <vds name="counter" type="NX_FLOAT32">
+      <dimensions rank="2"/>
+      <map>
+        <strategy mode="STEP"/>
+        <datasource type="TANGO" name="countermap">
+          <device member="attribute" name="p/pilc/1"/>
+          <record name="CounterMap"/>
+        </datasource>
+      </map>
+    </vds>
+
+The ``<selection>``, ``<slab>`` and ``<slice>`` tags
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The **selection** tag, with the **rank** attribute, selects a part of a
+dataset by one ``<slab>`` or ``<slice>`` tag per dimension. Dimensions
+without them are selected entirely. Both tags have the **index** attribute
+of the dimension, starting from 1.
+
+The **slab** tag defines an HDF5 hyperslab, i.e. the attributes
+
+* **offset** the first element (default *0*)
+* **block** the size of a block (default *1*)
+* **count** the number of blocks (default *1*)
+* **stride** the distance between the blocks (default *1*)
+
+The **slice** tag defines a python-like slice, i.e. the attributes
+
+* **start** the first element (optional)
+* **stop** the element after the last one (optional)
+* **step** the distance between the elements (optional)
+
+Their values can also be provided by datasources with JSON lists, i.e.
+``[offset, block, count, stride]`` or ``[start, stop, step]``.
+
+.. code-block:: xml
+
+    <map target="scan_00001.h5://entry/data">
+      <selection rank="2">
+        <slab index="1" offset="5" block="5" count="1" stride="1"/>
+      </selection>
+    </map>
+
+places the source into the rows ``5`` to ``9`` of the virtual dataset.
+
+The ``<sourceview>`` tag
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+The **sourceview** tag inside the **map** tag selects a part of the source
+dataset. It contains the ``<dimensions>`` of the source dataset and a
+``<selection>``, e.g.
+
+.. code-block:: xml
+
+    <map target="raw.h5://entry/line" >
+      <dimensions rank="1">
+        <dim index="1" value="4"/>
+      </dimensions>
+      <sourceview>
+        <dimensions rank="1">
+          <dim index="1" value="8"/>
+        </dimensions>
+        <selection rank="1">
+          <slice index="1" start="0" stop="8" step="2"/>
+        </selection>
+      </sourceview>
+    </map>
+
+maps every second element of the source dataset into the virtual dataset.
+
 The ``<datasource>`` tag
 ------------------------
 
@@ -90,7 +315,7 @@ can be one of built types, i.e. *CLIENT*, *TANGO*, *DB*, *PYEVAL* or
 external ones -- defined in external python package and registered via
 JSON data.
 
-The ``<datasouce>`` tag acquires the following attributes:
+The ``<datasource>`` tag acquires the following attributes:
 
 * **type** related to a type of data source with possible values:
 
@@ -118,14 +343,14 @@ should contain a ``<record />`` tag. An example of usage:
 ~~~~~~~~~~~~
 
 The **record** tag defines the fetched data by its name. It has an
-attrbute
+attribute
 
-* **name** which for the *CLIENT* data source type denotes a name of the data in the JSON string.
+* **name** which for the *CLIENT* data source type denotes a name of the
+  data in the JSON string.
 
 An example of usage:
 
-.. code:: xml
-
+.. code-block:: xml
 
     <record name="Position"/>
 
@@ -166,15 +391,16 @@ data. It has the following attributes:
 * **group** tango group name (optional)
 
 If **group** attribute is defined data of the same group is read
-simultaneously and only ones during one experimental step.
+simultaneously and only once during one experimental step.
 
 ``<record>``
 ~~~~~~~~~~~~
 
 The **record** tag defines the fetched data by its name. It has an
-attrbute
+attribute
 
-* **name** which for the *TANGO* data source type a name of the tango class member.
+* **name** which for the *TANGO* data source type is a name of the tango
+  class member.
 
 *DB* datasource
 ---------------
@@ -196,7 +422,7 @@ usage:
 ~~~~~~~~~~~~~~
 
 The **database** tag specifies parameters to connect to the required
-database. It acquires the attirbutes
+database. It acquires the attributes
 
 * **dbtype** describing a type of the database, i.e.
 
@@ -216,7 +442,8 @@ database. It acquires the attirbutes
 
 * **mycnf** defining a location of the my.cnf file with MySQL database access configuration (optional)
 
-* **node** corresponding to a node parameter for the ORACLE database(optional)
+* **mode** connection mode of the ORACLE database, passed to the Oracle
+  client library (optional)
 
 The **content** of the database tag defines Oracle DSN string (optional)
 
@@ -283,9 +510,9 @@ ds.\ **name**.
 
 The **result** contains python script which evaluates input data. It has
 the following attribute:
-* **name** corresponding to a result name. It
-is related to python script variable by *ds.\ **name***. The default
-value **name**\ ="result". (optional)
+
+* **name** corresponding to a result name, which is related to the python
+  script variable ``ds.name``. The default value is ``result``. (optional)
 
 
 Sequence diagrams
