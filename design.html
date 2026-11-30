@@ -30,6 +30,7 @@
 <link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=af8c5958" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -365,7 +366,7 @@ const load = async () => {
             darkTheme = newDarkTheme;
             console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
             await mermaid.initialize(
-                {...{"startOnLoad": false},
+                {...{"startOnLoad": false, "themeVariables": {"fontSize": "16px"}, "sequence": {"actorFontSize": 16, "messageFontSize": 16, "noteFontSize": 15, "width": 130, "height": 55, "actorMargin": 20, "boxMargin": 12}},
                 ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
                 }
             );
@@ -391,7 +392,7 @@ const load = async () => {
 
 console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
 mermaid.initialize(
-    {...{"startOnLoad": false},
+    {...{"startOnLoad": false, "themeVariables": {"fontSize": "16px"}, "sequence": {"actorFontSize": 16, "messageFontSize": 16, "noteFontSize": 15, "width": 130, "height": 55, "actorMargin": 20, "boxMargin": 12}},
     ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
     }
 );
@@ -1174,43 +1175,49 @@ script variable <code class="docutils literal notranslate"><span class="pre">ds.
 <h1>Sequence diagrams<a class="headerlink" href="#sequence-diagrams" title="Link to this heading">#</a></h1>
 <section id="recording-a-scan">
 <h2>Recording a scan<a class="headerlink" href="#recording-a-scan" title="Link to this heading">#</a></h2>
-<p>A Sardana scan with the NeXus recorder (sardana-nxs-recorder). The recorder
-gets the XML configuration of the selected components from the Selector
-Server (NXSRecSelector), which creates it with the Configuration Server
-(NXSConfigServer), and writes the data with the Data Writer (NXSDataWriter).
-The states of the Data Writer are given in brackets.</p>
+<p>A Sardana scan with the NeXus recorder (sardana-nxs-recorder). At the start
+of the scan, the recorder gets the XML configuration of the selected
+components from the Selector Server (NXSRecSelector), which creates it with
+the Configuration Server (NXSConfigServer)</p>
 <pre  class="mermaid">
         sequenceDiagram
-    actor User
     participant MS as MacroServer
     participant Rec as NeXus recorder
     participant Sel as NXSRecSelector
     participant CS as NXSConfigServer
-    participant W as NXSDataWriter
 
-    User-&gt;&gt;MS: scan macro, e.g. ascan
+    Note over MS: scan macro,&lt;br/&gt;e.g. ascan
     MS-&gt;&gt;Rec: startRecordList
-    Rec-&gt;&gt;Sel: fetchProfile, importMntGrp / updateMntGrp
-    Rec-&gt;&gt;Sel: createDynamicComponent, updateConfigVariables
-    Rec-&gt;&gt;Sel: createWriterConfiguration(components)
-    Sel-&gt;&gt;CS: CreateConfiguration(components)
+    Rec-&gt;&gt;Sel: fetchProfile,&lt;br/&gt;importMntGrp / updateMntGrp
+    Rec-&gt;&gt;Sel: createDynamicComponent,&lt;br/&gt;updateConfigVariables
+    Rec-&gt;&gt;Sel: createWriterConfiguration&lt;br/&gt;(components)
+    Sel-&gt;&gt;CS: CreateConfiguration&lt;br/&gt;(components)
     CS--&gt;&gt;Sel: XMLString
     Sel--&gt;&gt;Rec: XML configuration
-    Rec-&gt;&gt;W: FileName, OpenFile [ON to OPEN]
-    Rec-&gt;&gt;W: XMLSettings = XML configuration
-    Rec-&gt;&gt;W: JSONRecord = INIT client data
-    Rec-&gt;&gt;W: OpenEntry [OPEN to EXTRACT]
+    </pre><p>Then it writes the scan data with the Data Writer (NXSDataWriter). The
+states of the Data Writer are given in brackets.</p>
+<pre  class="mermaid">
+        sequenceDiagram
+    participant MS as MacroServer
+    participant Rec as NeXus recorder
+    participant W as NXSDataWriter
+    participant Sel as NXSRecSelector
+
+    Rec-&gt;&gt;W: FileName, OpenFile&lt;br/&gt;[ON to OPEN]
+    Rec-&gt;&gt;W: XMLSettings =&lt;br/&gt;XML configuration
+    Rec-&gt;&gt;W: JSONRecord =&lt;br/&gt;INIT client data
+    Rec-&gt;&gt;W: OpenEntry&lt;br/&gt;[OPEN to EXTRACT]
     Note over W: creates the NeXus tree,&lt;br/&gt;writes INIT data
     loop every scan point
         MS-&gt;&gt;Rec: addRecord
-        Rec-&gt;&gt;W: Record(JSON client data)
+        Rec-&gt;&gt;W: Record&lt;br/&gt;(JSON client data)
         Note over W: appends STEP data
     end
     MS-&gt;&gt;Rec: endRecordList
-    Rec-&gt;&gt;W: JSONRecord = FINAL client data
-    Rec-&gt;&gt;W: CloseEntry [EXTRACT to OPEN]
+    Rec-&gt;&gt;W: JSONRecord =&lt;br/&gt;FINAL client data
+    Rec-&gt;&gt;W: CloseEntry&lt;br/&gt;[EXTRACT to OPEN]
     Note over W: writes FINAL data,&lt;br/&gt;creates virtual datasets
-    Rec-&gt;&gt;W: CloseFile [OPEN to ON]
+    Rec-&gt;&gt;W: CloseFile&lt;br/&gt;[OPEN to ON]
     Rec-&gt;&gt;Sel: removeDynamicComponent
     </pre><p><code class="docutils literal notranslate"><span class="pre">OpenEntryAsynch</span></code>, <code class="docutils literal notranslate"><span class="pre">RecordAsynch</span></code> and <code class="docutils literal notranslate"><span class="pre">CloseEntryAsynch</span></code> do the same
 in the background, the Data Writer is in the <em>RUNNING</em> state until they
@@ -1227,10 +1234,10 @@ configuration.</p>
     participant CS as NXSConfigServer
     participant DB as MySQL database
 
-    Sel-&gt;&gt;CS: Variables, STEPDataSources, LinkDataSources,&lt;br/&gt;ExtraLinkDataSources, CanFailDataSources
+    Sel-&gt;&gt;CS: Variables, STEPDataSources,&lt;br/&gt;LinkDataSources,&lt;br/&gt;ExtraLinkDataSources,&lt;br/&gt;CanFailDataSources
     Sel-&gt;&gt;CS: CreateConfiguration(components)
-    CS-&gt;&gt;DB: components, their dependent components&lt;br/&gt;and datasources
-    DB--&gt;&gt;CS: XML of components and datasources
+    CS-&gt;&gt;DB: components,&lt;br/&gt;their dependent components&lt;br/&gt;and datasources
+    DB--&gt;&gt;CS: XML of components&lt;br/&gt;and datasources
     Note over CS: replaces $var.name by Variables
     Note over CS: replaces $datasources.name&lt;br/&gt;by datasource XML
     Note over CS: merges the components,&lt;br/&gt;switches STEPDataSources to STEP,&lt;br/&gt;adds links of LinkDataSources to NXdata,&lt;br/&gt;sets canfail of CanFailDataSources
@@ -1245,14 +1252,14 @@ parallel by a thread pool. <em>CLIENT</em> data are taken from the <code class="
 attribute or from the JSON argument of <code class="docutils literal notranslate"><span class="pre">Record</span></code>.</p>
 <pre  class="mermaid">
         sequenceDiagram
-    participant Rec as Client, e.g. NeXus recorder
+    participant Rec as Client,&lt;br/&gt;e.g. NeXus recorder
     participant W as NXSDataWriter
     participant T as Tango servers
     participant D as Databases
 
     Rec-&gt;&gt;W: Record(JSON client data)
     par TANGO datasources
-        W-&gt;&gt;T: read attributes, commands, properties
+        W-&gt;&gt;T: read attributes,&lt;br/&gt;commands, properties
         T--&gt;&gt;W: values
     and DB datasources
         W-&gt;&gt;D: queries
