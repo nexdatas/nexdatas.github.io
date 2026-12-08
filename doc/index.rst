@@ -15,6 +15,7 @@ Contents:
    project_goals
    design
    diagrams
+   workflows
 
    
    

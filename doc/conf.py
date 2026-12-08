@@ -127,6 +127,7 @@ html_theme_options = {
     "secondary_sidebar_items": {
         "**": ["page-toc", "edit-this-page", "sourcelink"],
         "diagrams": [],
+        "workflows": [],
     },
     "navbar_align": "left",
     "footer_start": ["copyright"],
