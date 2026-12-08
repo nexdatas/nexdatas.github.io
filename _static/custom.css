@@ -7,3 +7,8 @@ pre.mermaid {
 .bd-main .bd-content .bd-article-container:has(#sequence-diagrams) {
     max-width: 100%;
 }
+
+/* the scan workflows page uses the whole page width for its diagrams */
+.bd-main .bd-content .bd-article-container:has(#scan-workflows) {
+    max-width: 100%;
+}
