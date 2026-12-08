@@ -43,6 +43,11 @@ size.
      - blissdata streams
      - blisswriter or NXSBlissWriter
      - in development
+   * - :ref:`Without a scan control system <workflow-null>`
+     - NXSDataWriter
+     - JSON record per point
+     - NXSDataWriter
+     - example tested
 
 The scripts drawing the diagrams are in ``doc/files/workflows`` of the
 `nexdatas.github.io <https://github.com/nexdatas/nexdatas.github.io>`__
@@ -204,3 +209,51 @@ fields are not linked.
 .. note::
    The h5map hook API of BLISS is not released yet.  This setup has not
    been tested in a real BLISS session.
+
+.. _workflow-null:
+
+Without a scan control system
+-----------------------------
+
+NXSRecSelector with the ``null`` backend works without Sardana and BLISS:
+the profiles, components and datasources are selected as usual, but there
+are no measurement groups and no MacroServer.  A program of your own runs
+the scan.  It creates the XML configuration of the current profile with
+``WriterConfiguration`` of nxsrecconfig, which adds a dynamic component for
+the channels of the program, and records the scan with NXSDataWriter.  The
+channels of the program are CLIENT datasources, their values are sent in a
+JSON record at every scan point.
+
+.. figure:: files/workflows/null-backend-flow.svg
+   :width: 100%
+   :target: _images/null-backend-flow.svg
+   :alt: NeXus configuration in a scan without a scan control system
+
+   Scan of a client program recorded by NXSDataWriter
+
+Use it for scans of programs which are not Sardana or BLISS, e.g. scripts
+of a test setup or of a single detector, with the same components and
+datasources as the beamline.
+
+Configuration:
+
+- NXSRecSelector: the ``Backend`` property is ``null``, ``ConfigDevice``
+  and ``WriterDevice`` are the configuration server and the data writer;
+- the profile is selected by the ``MntGrp`` attribute, e.g. in
+  nxselector, and stored with ``StoreProfile``;
+- the scan environment of the selector, e.g. ``ScanFile`` and ``ScanID``,
+  is kept in its memory and lost when the server restarts, so the program
+  sets the file name itself.
+
+An example client, :download:`null_backend_scan.py
+<files/workflows/null_backend_scan.py>`, records a scan of two channels:
+
+.. literalinclude:: files/workflows/null_backend_scan.py
+   :language: python
+   :lines: 15-
+
+Instead of a Python program the ``nxsdata`` command of nxstools can send
+the commands of NXSDataWriter, e.g. from a shell script.  With the
+``redis`` writer, NXSDataWriter publishes the scan to blissdata and
+NXSBlissWriter writes the file, as in
+:ref:`Sardana with blissdata, without h5map <workflow-sardana-redis>`.
