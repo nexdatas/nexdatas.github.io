@@ -250,7 +250,7 @@ An example client, :download:`null_backend_scan.py
 
 .. literalinclude:: files/workflows/null_backend_scan.py
    :language: python
-   :lines: 19-
+   :lines: 20-
 
 Instead of a Python program the ``nxsdata`` command of nxstools can send
 the commands of NXSDataWriter, e.g. from a shell script.  With the

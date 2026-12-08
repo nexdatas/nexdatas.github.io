@@ -32,7 +32,7 @@ LANES = [
     ("nxselector\nnxsrecselector", "NXSRecSelector\n(Backend null) +\nNXSConfigServer", "#e8f1fb", "#3f7cc0"),
     ("Client\nprogram", "your scan script,\ne.g. Python", "#eaf6ee", "#3a9a5b"),
     ("NXSDataWriter", "Tango server", "#f3edf9", "#8a5cc2"),
-    ("NeXus file", "scan_00001.nxs", "#fcebec", "#c4505a"),
+    ("NeXus file", "scan.nxs", "#fcebec", "#c4505a"),
 ]
 LANE_TOP = 79.0
 LANE_H = 16.0
@@ -122,15 +122,16 @@ box("wconf", 0, 49.0, 81.0, "WriterConfiguration",
 
 # lane 1: client program
 box("setup", 1, 33.0, 49.0, "Scan setup",
-    "channels with dtype,\nvariables: serialno,\ntitle, filename;\nUserData", 1)
+    "channels with dtype;\nserialno = next free\nscan_<n>, title,\nfilename, npoints", 1)
 box("create", 1, 49.0, 65.0, "create()",
     "fetchProfile,\ncreate(envrec,\nuserdata) → XML", 2)
 box("open", 1, 81.0, 97.0, "Open",
-    "FileName, OpenFile,\nXMLSettings, INIT\nJSONRecord,\nOpenEntry", 3)
+    "OpenFile, XMLSettings,\nINIT JSONRecord with\nscan_title, filename,\n…; OpenEntry", 3)
 box("points", 1, 97.0, 122.0, "Record",
     "Record('{\"data\": …}')\nwith the values of the\nchannels at every point", 4)
 box("final", 1, 122.0, 159.0, "Close",
-    "FINAL JSONRecord (end_time, end_reason);\nCloseEntry, CloseFile", 5)
+    "FINAL JSONRecord (end_time, end_reason);\n"
+    "CloseEntry, CloseFile, also after errors", 5)
 
 # lane 2: NXSDataWriter
 box("w_open", 2, 81.0, 97.0, "Open",
@@ -142,11 +143,11 @@ box("w_close", 2, 122.0, 159.0, "closeEntry, closeFile",
 
 # lane 3: NeXus file
 box("f_open", 3, 81.0, 97.0, "File created",
-    "NXentry /scan_00001,\nstructure,\nINIT values")
+    "NXentry /scan_<n>,\nappended to the\nfile; INIT values")
 box("f_rec", 3, 97.0, 122.0, "STEP data",
     "one row appended\nper scan point")
 box("f_close", 3, 122.0, 159.0, "File complete",
-    "FINAL fields written;\nscan_00001.nxs closed")
+    "FINAL fields written;\nscan.nxs closed")
 
 
 def side(key, where, dx=0.0, dy=0.0):
