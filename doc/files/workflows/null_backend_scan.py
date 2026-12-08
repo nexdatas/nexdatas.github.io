@@ -7,9 +7,13 @@ NXSDataWriter runs the datasources and writes the file.  The client provides
 the values of the CLIENT datasources, i.e. of its own channels, in JSON
 records.
 
-Usage: python3 null_backend_scan.py <selector device> <file name> [npoints]
+Usage: python3 null_backend_scan.py <selector device> <file name>
+                                    [npoints] [scan number]
 
-e.g. python3 null_backend_scan.py p09/nxsrecselector/null /tmp/scan_00001.nxs
+e.g. python3 null_backend_scan.py p09/nxsrecselector/null /tmp/scan.nxs 5 1
+
+The scan is written into the entry scan_<scan number>, e.g. scan_00001.
+Further scans can be appended to the same file with new scan numbers.
 """
 
 import datetime
@@ -30,7 +34,7 @@ def now():
     return datetime.datetime.now().astimezone().isoformat()
 
 
-def configuration(selector, filename, serialno, title, channels):
+def configuration(selector, filename, serialno, title, npoints, channels):
     """ creates the XML configuration of the current profile
 
     :param selector: NXSRecSelector device proxy
@@ -41,6 +45,8 @@ def configuration(selector, filename, serialno, title, channels):
     :type serialno: :obj:`int`
     :param title: scan title
     :type title: :obj:`str`
+    :param npoints: number of scan points
+    :type npoints: :obj:`int`
     :param channels: names and dtypes of the channels recorded at every
                      scan point
     :type channels: :obj:`dict` <:obj:`str`, :obj:`str`>
@@ -57,6 +63,7 @@ def configuration(selector, filename, serialno, title, channels):
         "scan_id": serialno,
         "scan_title": title,
         "filename": filename,
+        "npoints": npoints,
     })
     userdata = wc.confVar("UserData", None, True)
     userdata = dict(userdata) if isinstance(userdata, dict) else {}
@@ -82,37 +89,59 @@ def main():
     selector = tango.DeviceProxy(sys.argv[1])
     filename = sys.argv[2]
     npoints = int(sys.argv[3]) if len(sys.argv) > 3 else 5
-    serialno = 1
+    serialno = int(sys.argv[4]) if len(sys.argv) > 4 else 1
     title = "null_backend_scan %s" % npoints
     channels = {"point_nb": "int64", "signal": "float64"}
 
+    writername = selector.WriterDevice
+    if not writername:
+        sys.exit("Error: the WriterDevice of %s is not set" % sys.argv[1])
+
     xml, userdata = configuration(
-        selector, filename, serialno, title, channels)
+        selector, filename, serialno, title, npoints, channels)
 
-    writer = tango.DeviceProxy(selector.WriterDevice)
+    writer = tango.DeviceProxy(writername)
     writer.set_timeout_millis(30000)
-    writer.Init()
-    writer.FileName = filename
-    writer.OpenFile()
-    writer.XMLSettings = xml
+    fileopen = entryopen = False
+    end_reason = "FAILED"
+    try:
+        writer.Init()
+        writer.FileName = filename
+        writer.OpenFile()
+        fileopen = True
+        writer.XMLSettings = xml
 
-    # INIT datasources run at OpenEntry
-    init = dict(userdata)
-    init.update({"serialno": serialno, "title": title,
-                 "start_time": now()})
-    writer.JSONRecord = json.dumps({"data": init})
-    writer.OpenEntry()
+        # INIT datasources run at OpenEntry,
+        # the record contains the default client data of the selector
+        init = dict(userdata)
+        init.update({
+            "serialno": serialno,
+            "scan_title": title,
+            "title": title,
+            "filename": filename,
+            "npoints": npoints,
+            "start_time": now(),
+        })
+        writer.JSONRecord = json.dumps({"data": init})
+        writer.OpenEntry()
+        entryopen = True
 
-    # STEP datasources run at every Record
-    for point in range(npoints):
-        values = {"point_nb": point, "signal": 0.5 * point * point}
-        writer.Record(json.dumps({"data": values}))
-
-    # FINAL datasources run at CloseEntry
-    writer.JSONRecord = json.dumps(
-        {"data": {"end_time": now(), "end_reason": "SUCCESS"}})
-    writer.CloseEntry()
-    writer.CloseFile()
+        # STEP datasources run at every Record
+        for point in range(npoints):
+            values = {"point_nb": point, "signal": 0.5 * point * point}
+            writer.Record(json.dumps({"data": values}))
+        end_reason = "SUCCESS"
+    finally:
+        # the entry and the file are closed also after an error
+        try:
+            if entryopen:
+                # FINAL datasources run at CloseEntry
+                writer.JSONRecord = json.dumps(
+                    {"data": {"end_time": now(), "end_reason": end_reason}})
+                writer.CloseEntry()
+        finally:
+            if fileopen:
+                writer.CloseFile()
     print("written %s" % filename)
 
 
