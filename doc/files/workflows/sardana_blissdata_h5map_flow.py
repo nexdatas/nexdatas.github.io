@@ -60,7 +60,8 @@ ax.text(X0 + 0.5, 86.2,
         "NeXus configuration in a Sardana blissdata scan with the nxs h5map",
         fontsize=19, fontweight="bold", color=INK, va="center")
 ax.text(X0 + 0.5, 82.4,
-        "ScanFile scan.nxs  ·  BlissdataH5Map nxs  ·  nx_save True  ·  "
+        "ScanFile scan.nxs  ·  no nx_scan_file  ·  BlissdataH5Map nxs  ·  "
+        "nx_save True  ·  "
         "BlissdataScanSaver blisswriter_tango  ·  NXSBlissWriter "
         "(SaveRequestedScansOnly, SerialNoFromScanNumber)",
         fontsize=9.5, color=MUTED, va="center")
@@ -125,7 +126,7 @@ box("wconf", 0, 49.0, 79.0, "WriterConfiguration",
 box("rec", 1, 33.0, 47.0, "Recorders",
     "from ScanFile:\nNXS_FileRecorder\nscan_<ScanID>.nxs", 1)
 box("create", 1, 47.0, 61.0, "Redis scan",
-    "create in Redis:\nsession, filename,\nstreams per label", 2)
+    "session, streams;\nfile of ScanFile:\nNXS recorder\ntaken over by nxs", 2)
 box("info", 1, 61.0, 75.0, "scan_info()",
     "datadesc, snapshot …\nbuild_h5map() with\nBlissdataH5Map nxs", 3)
 box("save", 1, 89.0, 103.0, "Save request",
@@ -232,8 +233,9 @@ notes = [
     "nxsblisswriter writes the file from the h5map and the streams.",
     "INIT datasources run at scan setup (before pre-scan hooks); "
     "CacheConfiguration speeds up the WriterConfiguration step.",
-    "If the builder fails, Sardana logs \"published without h5map\" and the "
-    "NXS recorder writes the file itself (classic mode).",
+    "The file of ScanFile is saved by nxsblisswriter as nxs declares "
+    "NXS_FileRecorder in file_recorders (sardana-nxs-recorder >= 3.42.3). "
+    "If the builder fails, the NXS recorder also writes the file itself.",
 ]
 for k, line in enumerate(notes):
     ax.text(X0 + 0.5, 7.4 - k * 2.6, "•  " + line, fontsize=8.6,
