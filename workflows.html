@@ -427,6 +427,12 @@ size.</p>
 <td><p>blisswriter or NXSBlissWriter</p></td>
 <td><p>in development</p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#workflow-null"><span class="std std-ref">Without a scan control system</span></a></p></td>
+<td><p>NXSDataWriter</p></td>
+<td><p>JSON record per point</p></td>
+<td><p>NXSDataWriter</p></td>
+<td><p>example tested</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -570,6 +576,231 @@ fields are not linked.</p>
 <p>The h5map hook API of BLISS is not released yet.  This setup has not
 been tested in a real BLISS session.</p>
 </div>
+</section>
+<section id="without-a-scan-control-system">
+<span id="workflow-null"></span><h2>Without a scan control system<a class="headerlink" href="#without-a-scan-control-system" title="Link to this heading">#</a></h2>
+<p>NXSRecSelector with the <code class="docutils literal notranslate"><span class="pre">null</span></code> backend works without Sardana and BLISS:
+the profiles, components and datasources are selected as usual, but there
+are no measurement groups and no MacroServer.  A program of your own runs
+the scan.  It creates the XML configuration of the current profile with
+<code class="docutils literal notranslate"><span class="pre">WriterConfiguration</span></code> of nxsrecconfig, which adds a dynamic component for
+the channels of the program, and records the scan with NXSDataWriter.  The
+channels of the program are CLIENT datasources, their values are sent in a
+JSON record at every scan point.</p>
+<figure class="align-default" id="id6">
+<a class="reference external image-reference" href="_images/null-backend-flow.svg"><img alt="NeXus configuration in a scan without a scan control system" src="_images/null-backend-flow.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Scan of a client program recorded by NXSDataWriter</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Use it for scans of programs which are not Sardana or BLISS, e.g. scripts
+of a test setup or of a single detector, with the same components and
+datasources as the beamline.</p>
+<p>Configuration:</p>
+<ul class="simple">
+<li><p>NXSRecSelector: the <code class="docutils literal notranslate"><span class="pre">Backend</span></code> property is <code class="docutils literal notranslate"><span class="pre">null</span></code>, <code class="docutils literal notranslate"><span class="pre">ConfigDevice</span></code>
+and <code class="docutils literal notranslate"><span class="pre">WriterDevice</span></code> are the configuration server and the data writer;</p></li>
+<li><p>the profile is selected by the <code class="docutils literal notranslate"><span class="pre">MntGrp</span></code> attribute, e.g. in
+nxselector, and stored with <code class="docutils literal notranslate"><span class="pre">StoreProfile</span></code>;</p></li>
+<li><p>the scan environment of the selector, e.g. <code class="docutils literal notranslate"><span class="pre">ScanFile</span></code> and <code class="docutils literal notranslate"><span class="pre">ScanID</span></code>,
+is kept in its memory and lost when the server restarts, so the program
+sets the file name itself.</p></li>
+</ul>
+<p>An example client, <a class="reference download internal" download="" href="_downloads/3a6622da9ae1a417ab55caf9adb0978a/null_backend_scan.py"><code class="xref download docutils literal notranslate"><span class="pre">null_backend_scan.py</span></code></a>, records a scan of two channels:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">tango</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">nxsrecconfig.WriterConfiguration</span><span class="w"> </span><span class="kn">import</span> <span class="n">WriterConfiguration</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">now</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">""" current time in the ISO 8601 format</span>
+
+<span class="sd">    :returns: current time</span>
+<span class="sd">    :rtype: :obj:`str`</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">astimezone</span><span class="p">()</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">next_scan_number</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" provides the next free scan number of a file</span>
+
+<span class="sd">    :param filename: file name</span>
+<span class="sd">    :type filename: :obj:`str`</span>
+<span class="sd">    :returns: one more than the highest scan_&lt;number&gt; entry, or 1</span>
+<span class="sd">    :rtype: :obj:`int`</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">h5py</span>
+        <span class="k">with</span> <span class="n">h5py</span><span class="o">.</span><span class="n">File</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fl</span><span class="p">:</span>
+            <span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">name</span><span class="p">[</span><span class="mi">5</span><span class="p">:])</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">fl</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
+                       <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">"scan_[0-9]+"</span><span class="p">,</span> <span class="n">name</span><span class="p">)]</span>
+    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Warning: cannot read </span><span class="si">%s</span><span class="s2">: </span><span class="si">%s</span><span class="se">\n</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">e</span><span class="p">))</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">numbers</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">wait_while_running</span><span class="p">(</span><span class="n">writer</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">300.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" waits until the writer has finished its last command</span>
+
+<span class="sd">    A command may still run in the writer after a client timeout.  The</span>
+<span class="sd">    writer does not answer while it runs the command, so a timeout of the</span>
+<span class="sd">    state request means that it is still busy.</span>
+
+<span class="sd">    :param writer: NXSDataWriter device proxy</span>
+<span class="sd">    :type writer: :class:`tango.DeviceProxy`</span>
+<span class="sd">    :param timeout: maximal waiting time in seconds</span>
+<span class="sd">    :type timeout: :obj:`float`</span>
+<span class="sd">    """</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+    <span class="k">while</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span> <span class="o">&lt;</span> <span class="n">timeout</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">writer</span><span class="o">.</span><span class="n">state</span><span class="p">()</span> <span class="o">!=</span> <span class="n">tango</span><span class="o">.</span><span class="n">DevState</span><span class="o">.</span><span class="n">RUNNING</span><span class="p">:</span>
+                <span class="k">return</span>
+        <span class="k">except</span> <span class="n">tango</span><span class="o">.</span><span class="n">CommunicationFailed</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">configuration</span><span class="p">(</span><span class="n">selector</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="n">serialno</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">npoints</span><span class="p">,</span> <span class="n">channels</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" creates the XML configuration of the current profile</span>
+
+<span class="sd">    :param selector: NXSRecSelector device proxy</span>
+<span class="sd">    :type selector: :class:`tango.DeviceProxy`</span>
+<span class="sd">    :param filename: file name</span>
+<span class="sd">    :type filename: :obj:`str`</span>
+<span class="sd">    :param serialno: scan number</span>
+<span class="sd">    :type serialno: :obj:`int`</span>
+<span class="sd">    :param title: scan title</span>
+<span class="sd">    :type title: :obj:`str`</span>
+<span class="sd">    :param npoints: number of scan points</span>
+<span class="sd">    :type npoints: :obj:`int`</span>
+<span class="sd">    :param channels: names and dtypes of the channels recorded at every</span>
+<span class="sd">                     scan point</span>
+<span class="sd">    :type channels: :obj:`dict` &lt;:obj:`str`, :obj:`str`&gt;</span>
+<span class="sd">    :returns: XML configuration and user data of CLIENT datasources</span>
+<span class="sd">    :rtype: (:obj:`str`, :obj:`dict` &lt;:obj:`str`, `any`&gt;)</span>
+<span class="sd">    """</span>
+    <span class="n">wc</span> <span class="o">=</span> <span class="n">WriterConfiguration</span><span class="p">(</span><span class="n">selector</span><span class="p">)</span>
+    <span class="c1"># the profile settings of the selector, e.g. selected components</span>
+    <span class="n">wc</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="s2">"fetchProfile"</span><span class="p">)</span>
+    <span class="n">wc</span><span class="o">.</span><span class="n">conf</span> <span class="o">=</span> <span class="n">wc</span><span class="o">.</span><span class="n">serverVar</span><span class="p">(</span><span class="s2">"profileConfiguration"</span><span class="p">,</span> <span class="p">{},</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="c1"># variables of the configuration, e.g. $var.serialno</span>
+    <span class="n">wc</span><span class="o">.</span><span class="n">variables</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
+        <span class="s2">"serialno"</span><span class="p">:</span> <span class="s2">"_</span><span class="si">%05i</span><span class="s2">"</span> <span class="o">%</span> <span class="n">serialno</span><span class="p">,</span>
+        <span class="s2">"scan_id"</span><span class="p">:</span> <span class="n">serialno</span><span class="p">,</span>
+        <span class="s2">"scan_title"</span><span class="p">:</span> <span class="n">title</span><span class="p">,</span>
+        <span class="s2">"filename"</span><span class="p">:</span> <span class="n">filename</span><span class="p">,</span>
+        <span class="s2">"npoints"</span><span class="p">:</span> <span class="n">npoints</span><span class="p">,</span>
+    <span class="p">})</span>
+    <span class="n">userdata</span> <span class="o">=</span> <span class="n">wc</span><span class="o">.</span><span class="n">confVar</span><span class="p">(</span><span class="s2">"UserData"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="n">userdata</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">userdata</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">userdata</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="k">else</span> <span class="p">{}</span>
+    <span class="c1"># STEP channels, written by the dynamic component</span>
+    <span class="c1"># if no component of the profile writes them</span>
+    <span class="n">envrec</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"datadesc"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"shape"</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">"dtype"</span><span class="p">:</span> <span class="n">dtype</span><span class="p">}</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">dtype</span> <span class="ow">in</span> <span class="n">channels</span><span class="o">.</span><span class="n">items</span><span class="p">()]}</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">xml</span> <span class="o">=</span> <span class="n">wc</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">envrec</span><span class="p">,</span> <span class="n">userdata</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="c1"># the XML configuration contains the dynamic component</span>
+        <span class="n">wc</span><span class="o">.</span><span class="n">removeDynamicComponent</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">xml</span><span class="p">,</span> <span class="n">userdata</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">""" main function</span>
+<span class="sd">    """</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">selectorname</span><span class="p">,</span> <span class="n">filename</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span>
+        <span class="n">npoints</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">3</span> <span class="k">else</span> <span class="mi">5</span>
+        <span class="n">serialno</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">4</span><span class="p">])</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">4</span> \
+            <span class="k">else</span> <span class="n">next_scan_number</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="vm">__doc__</span><span class="p">)</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">selector</span> <span class="o">=</span> <span class="n">tango</span><span class="o">.</span><span class="n">DeviceProxy</span><span class="p">(</span><span class="n">selectorname</span><span class="p">)</span>
+    <span class="n">title</span> <span class="o">=</span> <span class="s2">"null_backend_scan </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="n">npoints</span>
+    <span class="n">channels</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"point_nb"</span><span class="p">:</span> <span class="s2">"int64"</span><span class="p">,</span> <span class="s2">"signal"</span><span class="p">:</span> <span class="s2">"float64"</span><span class="p">}</span>
+
+    <span class="n">writername</span> <span class="o">=</span> <span class="n">selector</span><span class="o">.</span><span class="n">WriterDevice</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">writername</span><span class="p">:</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="s2">"Error: the WriterDevice of </span><span class="si">%s</span><span class="s2"> is not set"</span> <span class="o">%</span> <span class="n">selectorname</span><span class="p">)</span>
+
+    <span class="n">xml</span><span class="p">,</span> <span class="n">userdata</span> <span class="o">=</span> <span class="n">configuration</span><span class="p">(</span>
+        <span class="n">selector</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="n">serialno</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">npoints</span><span class="p">,</span> <span class="n">channels</span><span class="p">)</span>
+
+    <span class="n">writer</span> <span class="o">=</span> <span class="n">tango</span><span class="o">.</span><span class="n">DeviceProxy</span><span class="p">(</span><span class="n">writername</span><span class="p">)</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">set_timeout_millis</span><span class="p">(</span><span class="mi">30000</span><span class="p">)</span>
+    <span class="n">fileopen</span> <span class="o">=</span> <span class="n">entryopen</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">end_reason</span> <span class="o">=</span> <span class="s2">"FAILED"</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">writer</span><span class="o">.</span><span class="n">Init</span><span class="p">()</span>
+        <span class="n">writer</span><span class="o">.</span><span class="n">FileName</span> <span class="o">=</span> <span class="n">filename</span>
+        <span class="n">writer</span><span class="o">.</span><span class="n">OpenFile</span><span class="p">()</span>
+        <span class="n">fileopen</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">writer</span><span class="o">.</span><span class="n">XMLSettings</span> <span class="o">=</span> <span class="n">xml</span>
+
+        <span class="c1"># INIT datasources run at OpenEntry,</span>
+        <span class="c1"># the record contains the default client data of the selector</span>
+        <span class="n">init</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">userdata</span><span class="p">)</span>
+        <span class="n">init</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
+            <span class="s2">"serialno"</span><span class="p">:</span> <span class="n">serialno</span><span class="p">,</span>
+            <span class="s2">"scan_title"</span><span class="p">:</span> <span class="n">title</span><span class="p">,</span>
+            <span class="s2">"title"</span><span class="p">:</span> <span class="n">title</span><span class="p">,</span>
+            <span class="s2">"filename"</span><span class="p">:</span> <span class="n">filename</span><span class="p">,</span>
+            <span class="s2">"npoints"</span><span class="p">:</span> <span class="n">npoints</span><span class="p">,</span>
+            <span class="s2">"start_time"</span><span class="p">:</span> <span class="n">now</span><span class="p">(),</span>
+        <span class="p">})</span>
+        <span class="n">writer</span><span class="o">.</span><span class="n">JSONRecord</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"data"</span><span class="p">:</span> <span class="n">init</span><span class="p">})</span>
+        <span class="n">writer</span><span class="o">.</span><span class="n">OpenEntry</span><span class="p">()</span>
+        <span class="n">entryopen</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="c1"># STEP datasources run at every Record</span>
+        <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">npoints</span><span class="p">):</span>
+            <span class="n">values</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"point_nb"</span><span class="p">:</span> <span class="n">point</span><span class="p">,</span> <span class="s2">"signal"</span><span class="p">:</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">point</span> <span class="o">*</span> <span class="n">point</span><span class="p">}</span>
+            <span class="n">writer</span><span class="o">.</span><span class="n">Record</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"data"</span><span class="p">:</span> <span class="n">values</span><span class="p">}))</span>
+        <span class="n">end_reason</span> <span class="o">=</span> <span class="s2">"SUCCESS"</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="c1"># the entry and the file are closed also after an error;</span>
+        <span class="c1"># errors of the closing are reported without hiding the first one</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">wait_while_running</span><span class="p">(</span><span class="n">writer</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">entryopen</span><span class="p">:</span>
+                <span class="c1"># FINAL datasources run at CloseEntry</span>
+                <span class="n">writer</span><span class="o">.</span><span class="n">JSONRecord</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span>
+                    <span class="p">{</span><span class="s2">"data"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"end_time"</span><span class="p">:</span> <span class="n">now</span><span class="p">(),</span> <span class="s2">"end_reason"</span><span class="p">:</span> <span class="n">end_reason</span><span class="p">}})</span>
+                <span class="n">writer</span><span class="o">.</span><span class="n">CloseEntry</span><span class="p">()</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Error: CloseEntry failed: </span><span class="si">%s</span><span class="se">\n</span><span class="s2">"</span> <span class="o">%</span> <span class="n">e</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">fileopen</span><span class="p">:</span>
+                <span class="n">wait_while_running</span><span class="p">(</span><span class="n">writer</span><span class="p">)</span>
+                <span class="n">writer</span><span class="o">.</span><span class="n">CloseFile</span><span class="p">()</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Error: CloseFile failed: </span><span class="si">%s</span><span class="se">\n</span><span class="s2">"</span> <span class="o">%</span> <span class="n">e</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"written scan_</span><span class="si">%05i</span><span class="s2"> into </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">serialno</span><span class="p">,</span> <span class="n">filename</span><span class="p">))</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Instead of a Python program the <code class="docutils literal notranslate"><span class="pre">nxsdata</span></code> command of nxstools can send
+the commands of NXSDataWriter, e.g. from a shell script.  With the
+<code class="docutils literal notranslate"><span class="pre">redis</span></code> writer, NXSDataWriter publishes the scan to blissdata and
+NXSBlissWriter writes the file, as in
+<a class="reference internal" href="#workflow-sardana-redis"><span class="std std-ref">Sardana with blissdata, without h5map</span></a>.</p>
 </section>
 </section>
 
