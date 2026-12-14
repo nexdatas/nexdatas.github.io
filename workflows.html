@@ -526,14 +526,17 @@ recorder writes no file.</p>
 detectors stream their data to blissdata, e.g. Lima detectors.</p>
 <p>Configuration:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">senv</span> <span class="pre">BlissdataH5Map</span> <span class="pre">nxs</span></code> and a <code class="docutils literal notranslate"><span class="pre">ScanFile</span></code> with the <code class="docutils literal notranslate"><span class="pre">.nxs</span></code>
-extension, without <code class="docutils literal notranslate"><span class="pre">nx_scan_file</span></code> in <code class="docutils literal notranslate"><span class="pre">NexusWriterOpts</span></code>, which would
-be the file of the scan instead;</p></li>
-<li><p>sardana-nxs-recorder &gt;= 3.42.3, whose <code class="docutils literal notranslate"><span class="pre">nxs</span></code> builder declares
-<code class="docutils literal notranslate"><span class="pre">NXS_FileRecorder</span></code> in <code class="docutils literal notranslate"><span class="pre">file_recorders</span></code>, i.e. it takes the recorder
-over.  Otherwise Sardana does not save a file of <code class="docutils literal notranslate"><span class="pre">ScanFile</span></code> written by
-a Sardana file recorder and warns “The NeXus files of ScanFile are
-written by the Sardana file recorders”;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">senv</span> <span class="pre">BlissdataH5Map</span> <span class="pre">nxs</span></code> and the file of the scan, either</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">nx_scan_file</span></code> in <code class="docutils literal notranslate"><span class="pre">NexusWriterOpts</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">scans.nxs</span></code>, or</p></li>
+<li><p>without <code class="docutils literal notranslate"><span class="pre">nx_scan_file</span></code>, the NeXus file of <code class="docutils literal notranslate"><span class="pre">ScanFile</span></code>, e.g.
+<code class="docutils literal notranslate"><span class="pre">scan.nxs</span></code>, used only in continuous scans with
+<code class="docutils literal notranslate"><span class="pre">senv</span> <span class="pre">ScanDataPublisherCreateRecords</span> <span class="pre">False</span></code>, i.e. without the classic
+Sardana recorders;</p></li>
+</ul>
+</li>
+<li><p>sardana-nxs-recorder &gt;= 3.42.4, whose <code class="docutils literal notranslate"><span class="pre">nxs</span></code> builder exports the h5map
+of the first NeXus recorder for the file of the scan;</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">nx_save</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code> in <code class="docutils literal notranslate"><span class="pre">NexusWriterOpts</span></code> and the
 <code class="docutils literal notranslate"><span class="pre">BlissdataScanSaver</span></code> is <code class="docutils literal notranslate"><span class="pre">blisswriter_tango</span></code>, which calls <code class="docutils literal notranslate"><span class="pre">SaveScan</span></code>
 of the writer devices of the <code class="docutils literal notranslate"><span class="pre">BLISSDATA_WRITER_TANGO_CLASSES</span></code> custom
@@ -541,8 +544,11 @@ setting, e.g. <code class="docutils literal notranslate"><span class="pre">[&quo
 <li><p>NXSBlissWriter: <code class="docutils literal notranslate"><span class="pre">SaveRequestedScansOnly</span></code> and
 <code class="docutils literal notranslate"><span class="pre">SerialNoFromScanNumber</span></code> are <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
 </ul>
-<p>The file is <code class="docutils literal notranslate"><span class="pre">scan_&lt;ScanID&gt;.nxs</span></code>, as of the recorder, or <code class="docutils literal notranslate"><span class="pre">scan.nxs</span></code> for
-all scans when <code class="docutils literal notranslate"><span class="pre">AppendEntry</span></code> of the Selector Server is set.</p>
+<p>The file is used as it is, i.e. without the <code class="docutils literal notranslate"><span class="pre">_&lt;ScanID&gt;</span></code> suffix of the
+recorder, and <code class="docutils literal notranslate"><span class="pre">nx_single_file</span></code> keeps all scans in it as entries
+<code class="docutils literal notranslate"><span class="pre">scan_&lt;ScanID&gt;</span></code>.  Scans which are not saved by NXSBlissWriter, e.g. step
+scans without <code class="docutils literal notranslate"><span class="pre">nx_scan_file</span></code>, are written by the recorder itself as in
+the classic setup.</p>
 <p>If the h5map builder fails, Sardana publishes the scan without h5map and
 the recorder writes the file itself as in the classic setup.  The file of
 the scan is already selected at the scan creation, so NXSBlissWriter may
