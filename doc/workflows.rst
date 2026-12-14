@@ -156,14 +156,16 @@ detectors stream their data to blissdata, e.g. Lima detectors.
 
 Configuration:
 
-- ``senv BlissdataH5Map nxs`` and a ``ScanFile`` with the ``.nxs``
-  extension, without ``nx_scan_file`` in ``NexusWriterOpts``, which would
-  be the file of the scan instead;
-- sardana-nxs-recorder >= 3.42.3, whose ``nxs`` builder declares
-  ``NXS_FileRecorder`` in ``file_recorders``, i.e. it takes the recorder
-  over.  Otherwise Sardana does not save a file of ``ScanFile`` written by
-  a Sardana file recorder and warns "The NeXus files of ScanFile are
-  written by the Sardana file recorders";
+- ``senv BlissdataH5Map nxs`` and the file of the scan, either
+
+  - ``nx_scan_file`` in ``NexusWriterOpts``, e.g. ``scans.nxs``, or
+  - without ``nx_scan_file``, the NeXus file of ``ScanFile``, e.g.
+    ``scan.nxs``, used only in continuous scans with
+    ``senv ScanDataPublisherCreateRecords False``, i.e. without the classic
+    Sardana recorders;
+
+- sardana-nxs-recorder >= 3.42.4, whose ``nxs`` builder exports the h5map
+  of the first NeXus recorder for the file of the scan;
 - ``nx_save`` is ``True`` in ``NexusWriterOpts`` and the
   ``BlissdataScanSaver`` is ``blisswriter_tango``, which calls ``SaveScan``
   of the writer devices of the ``BLISSDATA_WRITER_TANGO_CLASSES`` custom
@@ -171,8 +173,11 @@ Configuration:
 - NXSBlissWriter: ``SaveRequestedScansOnly`` and
   ``SerialNoFromScanNumber`` are ``True``.
 
-The file is ``scan_<ScanID>.nxs``, as of the recorder, or ``scan.nxs`` for
-all scans when ``AppendEntry`` of the Selector Server is set.
+The file is used as it is, i.e. without the ``_<ScanID>`` suffix of the
+recorder, and ``nx_single_file`` keeps all scans in it as entries
+``scan_<ScanID>``.  Scans which are not saved by NXSBlissWriter, e.g. step
+scans without ``nx_scan_file``, are written by the recorder itself as in
+the classic setup.
 
 If the h5map builder fails, Sardana publishes the scan without h5map and
 the recorder writes the file itself as in the classic setup.  The file of
